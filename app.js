@@ -621,9 +621,9 @@ function renderOverzicht() {
 
     '<div class="paneel">' +
     '<h2>' + t("totaal") + "</h2>" +
-    '<div class="uitkienst-regel"><span>' + t("kaartpunten") + "</span><span class="vet">' + kaartPunten() + "</span></div>" +
-    '<div class="uitkienst-regel"><span>' + t("tierbonus") + "</span><span class="vet">+' + tierBonus() + "</span></div>" +
-    '<div class="uitkienst-regel"><span>' + t("edelenLabel") + "</span><span class="vet">+' + edelePunten() + "</span></div>" +
+    '<div class="uitkienst-regel"><span>' + t("kaartpunten") + '</span><span class="vet">' + kaartPunten() + "</span></div>" +
+    '<div class="uitkienst-regel"><span>' + t("tierbonus") + '</span><span class="vet">+' + tierBonus() + "</span></div>" +
+    '<div class="uitkienst-regel"><span>' + t("edelenLabel") + '</span><span class="vet">+' + edelePunten() + "</span></div>" +
     "</div>" +
 
     '<div class="paneel">' +
