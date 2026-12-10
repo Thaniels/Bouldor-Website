@@ -14,7 +14,8 @@ const path = require("path");
 const root = __dirname;
 const dataCode = fs.readFileSync(path.join(root, "data.js"), "utf8");
 const KAARTEN = eval(dataCode + "\n;KAARTEN;");
-const ids = KAARTEN.map(function (k) { return k.id; });
+const EDELEN = eval(dataCode + "\n;EDELEN;");
+const ids = KAARTEN.map(function (k) { return k.id; }).concat(EDELEN.map(function (e) { return e.id; }));
 
 const dir = path.join(root, "kaarten");
 const files = fs.existsSync(dir)

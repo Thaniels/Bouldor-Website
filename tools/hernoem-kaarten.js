@@ -25,9 +25,12 @@ function scan(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) { scan(p); continue; }
-    const m = entry.name.match(/Tier\s+(\d+)\s+card\s+(\d+)\s+of\s+\d+/i);
-    if (!m) { console.warn("sla over (geen kaartnaam):", entry.name); continue; }
-    const id = "T" + m[1] + "-" + String(parseInt(m[2], 10)).padStart(2, "0");
+    const mt = entry.name.match(/Tier\s+(\d+)\s+card\s+(\d+)\s+of\s+\d+/i);
+    const mn = entry.name.match(/Noble\s+card\s+(\d+)\s+of\s+\d+/i);
+    let id = null;
+    if (mt) id = "T" + mt[1] + "-" + String(parseInt(mt[2], 10)).padStart(2, "0");
+    else if (mn) id = "E" + parseInt(mn[1], 10);
+    if (!id) { console.warn("sla over (geen kaartnaam):", entry.name); continue; }
     fs.copyFileSync(p, path.join(doel, id + ".png"));
     n++;
   }

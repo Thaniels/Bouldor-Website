@@ -613,6 +613,7 @@ function renderOverzicht() {
       .join('<span class="mini zacht">·</span>');
     return (
       '<div class="edele' + (gehaald ? " behaald" : "") + '">' +
+      kaartAfbeeldingHtml(edele.id, "edele-img") +
       '<div class="kaart-kop"><span class="vet">⭐ ' + edeleNaam(edele) + "</span>" +
       (gehaald
         ? '<span class="badge">' + t("behaald") + "</span>"

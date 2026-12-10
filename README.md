@@ -65,3 +65,7 @@ De site staat dan tussen je apps en opent op volledig scherm.
 - Hernoemen vanuit GIMP-export: `node tools/hernoem-kaarten.js <map-met-originele-pngs>` (zet `Bouldor Card Tier 1 card 07 of 36.png` om naar `kaarten/T1-07.png`).
 - Controleer de koppeling vóór elke commit: `node check-kaarten.js` (orphan-bestanden = fout; missende afbeeldingen = waarschuwing).
 - De JS-bibliotheken (jsQR, qrcode-generator) staan in `vendor/`; als ze ontbreken valt `index.html` terug op de CDN-versie.
+
+## Edelen & bronbestand
+- Edelen (nobles) staan als `kaarten/E1.png` t/m `kaarten/E9.png` (id's uit `EDELEN` in `data.js`); ze tonen in het Overzicht.
+- De bron-sheet staat als `data/Bouldor.xlsx` in de repo — daarmee is de Drive-koppeling voor dit project niet meer nodig.
