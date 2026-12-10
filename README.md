@@ -69,3 +69,7 @@ De site staat dan tussen je apps en opent op volledig scherm.
 ## Edelen & bronbestand
 - Edelen (nobles) staan als `kaarten/E1.png` t/m `kaarten/E9.png` (id's uit `EDELEN` in `data.js`); ze tonen in het Overzicht.
 - De bron-sheet staat als `data/Bouldor.xlsx` in de repo — daarmee is de Drive-koppeling voor dit project niet meer nodig.
+
+## data.js syncen met de sheet
+- `data.js` is gegenereerd uit `data/Bouldor.xlsx` (tabbladen Tier 1-5): kleur = eerste kolom, routes = aantellen per grade, punten = waardekolom. Kaartvolgorde = id (T1-01 = "Card 1"), dus QR-codes blijven kloppen.
+- Bij wijzigingen in de sheet: exporteer de xlsx, vervang `data/Bouldor.xlsx`, en laat data.js opnieuw genereren — **verzet nooit rijen**, alleen waarden.
