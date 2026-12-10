@@ -203,6 +203,21 @@ function kaart(id) {
   return KAART_PER_ID[id] || null;
 }
 
+/* ---------------- Kaart-afbeeldingen ----------------
+   Conventie: elke kaart heeft optioneel een bestand kaarten/<id>.png
+   (bijv. kaarten/T1-01.png). Bestaat het niet, dan verwijdert de <img>
+   zichzelf via onerror en zie je de tekstuele kaart (fallback). */
+function kaartAfbeeldingPad(id) {
+  return "kaarten/" + id + ".png";
+}
+
+function kaartAfbeeldingHtml(id, klasse) {
+  return (
+    '<img class="' + (klasse || "kaart-afbeelding") + '" src="' + kaartAfbeeldingPad(id) + '"' +
+    ' alt="' + esc(id) + '" loading="lazy" onerror="this.remove()">'
+  );
+}
+
 // Totaal aan punten aan kaarten (zonder bonussen)
 function kaartPunten() {
   return staat.verzameld.reduce(function (som, id) {
@@ -689,6 +704,7 @@ function renderKlim() {
 
   return (
     '<div class="kaart">' +
+    kaartAfbeeldingHtml(k.id) +
     '<div class="kaart-kop">' +
     '<span class="kaart-id">' + k.id + "</span>" +
     '<span class="punten-groot">' + k.punten + "</span>" +
@@ -712,8 +728,10 @@ function renderAfleg() {
     .reverse()
     .map(function (item) {
       const k = kaart(item.id);
+      const aflegImg = k ? kaartAfbeeldingHtml(k.id, "afleg-img") : "";
       return (
         '<div class="uitkienst-regel">' +
+        aflegImg +
         "<span>" + item.id + (k ? ' · <span class="kleur-stip" style="background:' + stipKleur(k.kleur) + '"></span> ' + kleurNaam(k.kleur) : "") + "</span>" +
         '<span class="zacht mini">' + esc(item.reden) + " · " + tijdStr(item.tijd) + "</span>" +
         "</div>"
@@ -756,6 +774,7 @@ function renderKaarten() {
         .join(" + ");
       return (
         '<button class="kiezer-kaart" onclick="beginKaart(\'' + k.id + '\')">' +
+        kaartAfbeeldingHtml(k.id, "kiezer-kaart-img") +
         '<span class="kleur-stip" style="background:' + stipKleur(k.kleur) + '"></span>' +
         "<span><span class='vet'>" + k.id + "</span><br>" +
         '<span class="mini zacht">' + routes + "</span></span>" +
@@ -813,6 +832,7 @@ function renderModal() {
           .map(function (k) {
             return (
               '<button class="kiezer-kaart" onclick="beginKaart(\'' + k.id + '\')">' +
+        kaartAfbeeldingHtml(k.id, "kiezer-kaart-img") +
               '<span class="kleur-stip" style="background:' + stipKleur(k.kleur) + '"></span>' +
               "<span><span class='vet'>" + k.id + "</span></span>" +
               '<span class="punten">' + k.punten + "p</span>" +
@@ -974,6 +994,7 @@ function printQrBlad() {
       return (
         '<div class="qr-item">' +
         qrSvgVoor(QR_PREFIX + k.id) +
+        kaartAfbeeldingHtml(k.id, "qr-afbeelding") +
         '<div class="qr-label">' + k.id + " · " + kleurNaam(k.kleur) + " · " + k.punten + "p</div>" +
         "</div>"
       );

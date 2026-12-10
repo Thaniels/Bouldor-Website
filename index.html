@@ -24,9 +24,11 @@
   <!--
     Bibliotheek 1: jsQR — leest QR-codes via de camera.
     Bibliotheek 2: qrcode-generator — tekent QR-codes voor het printblad.
+    Eerst lokaal uit vendor/ (zelf gehost, geen externe calls); als die
+    bestanden ontbreken, vallen we terug op de CDN-versie.
   -->
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="vendor/jsqr.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';document.head.appendChild(s);"></script>
+  <script src="vendor/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';document.head.appendChild(s);"></script>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

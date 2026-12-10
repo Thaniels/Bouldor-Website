@@ -537,3 +537,15 @@ main {
   .qr-rooster { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .qr-item { border-radius: 6px; page-break-inside: avoid; }
 }
+
+/* ---------------- Kaart-afbeeldingen (kaarten/<id>.png) ---------------- */
+.kaart-afbeelding {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--paneel-donker);
+}
+.kiezer-kaart-img { width: 44px; height: auto; border-radius: 8px; flex-shrink: 0; }
+.afleg-img { width: 34px; height: auto; border-radius: 6px; flex-shrink: 0; }
+.qr-afbeelding { width: 72px; height: auto; border-radius: 8px; }

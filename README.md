@@ -57,3 +57,11 @@ De site staat dan tussen je apps en opent op volledig scherm.
    QR-uitnodigingen voor gasten die 1 dag geldig zijn)
 3. Gedeelde spellen: meerdere spelers in dezelfde sessie
 4. Statistieken per speler over meerdere spellen heen
+
+## Kaart-afbeeldingen tonen
+
+- Leg PNG's van de kaarten in **`kaarten/`**, genoemd naar het kaart-id: `kaarten/T1-01.png`, `kaarten/T5-18.png` (id's zie je in `data.js` en in de QR-codes als `bouldor:card:T1-01`).
+- De site toont ze automatisch in het Klim-scherm, de Kaarten-lijst, de aflegstapel en het QR-printblad. Ontbreekt een bestand, dan zie je automatisch de tekstuele kaart (fallback).
+- Hernoemen vanuit GIMP-export: `node tools/hernoem-kaarten.js <map-met-originele-pngs>` (zet `Bouldor Card Tier 1 card 07 of 36.png` om naar `kaarten/T1-07.png`).
+- Controleer de koppeling vóór elke commit: `node check-kaarten.js` (orphan-bestanden = fout; missende afbeeldingen = waarschuwing).
+- De JS-bibliotheken (jsQR, qrcode-generator) staan in `vendor/`; als ze ontbreken valt `index.html` terug op de CDN-versie.
