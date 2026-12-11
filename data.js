@@ -207,6 +207,16 @@ const BONUS_PER_TIER = {
   4: [[5, 20], [10, 25]],
 };
 
+// ---------------- TIER-VERSISTEN (toegangsvoorwaarden per tier) ----------------
+// Om kaarten van een tier te mogen pakken/klimmen, moeten er zoveel kaarten
+// van lagere tiers zijn verzameld. (T1 is altijd vrij; bij T5 vervalt T1.)
+const TIER_EISEN = {
+  2: { 1: 3 },        // T2: 3x T1
+  3: { 1: 5, 2: 3 },  // T3: 5x T1 + 3x T2
+  4: { 2: 5, 3: 2 },  // T4: 5x T2 + 2x T3
+  5: { 3: 3, 4: 2 },  // T5: 3x T3 + 2x T4
+};
+
 // ---------------- INTERN ----------------
 // Hieronder wordt de kaartenlijst met ids gebouwd (T1-01, T1-02, ...).
 // Dit hoef je normaal niet aan te passen.

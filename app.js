@@ -67,6 +67,7 @@ const TEKST = {
     getopt: "Getopt:",
     startSpelLog: "Spel gestart",
     geenNaam: "Speler",
+    tierGeblok: "\ud83d\udd12 Tier {tier} nog geblokkeerd — nodig: {nodig} (nu: {nu})",
   },
   en: {
     overzicht: "Overview",
@@ -125,6 +126,7 @@ const TEKST = {
     getopt: "Topped:",
     startSpelLog: "Game started",
     geenNaam: "Player",
+    tierGeblok: "\ud83d\udd12 Tier {tier} still locked — need: {nodig} (have: {nu})",
   },
 };
 
@@ -178,8 +180,35 @@ function alleHoldKleuren() {
 const DOEL_TIERS = {
   100: [1, 2],
   150: [1, 2, 3],
-  200: [2, 3, 4, 5],
+  200: [1, 2, 3, 4],
+  300: [2, 3, 4, 5], // T5-versie: Tier 1 valt automatisch af
 };
+
+// ---------------- Tier-versisten ----------------
+function collectedPerTier() {
+  const tels = {};
+  staat.verzameld.forEach(function (id) {
+    const k = kaart(id);
+    if (k) tels[k.tier] = (tels[k.tier] || 0) + 1;
+  });
+  return tels;
+}
+function tierVergrendeld(tierNr) {
+  const eis = TIER_EISEN[tierNr];
+  if (!eis) return false;
+  const tels = collectedPerTier();
+  return Object.keys(eis).some(function (tn) { return (tels[tn] || 0) < eis[tn]; });
+}
+function fillTekst(sjabloon, map) {
+  return sjabloon.replace(/\{(\w+)\}/g, function (_, sleutel) { return map[sleutel]; });
+}
+function tierEisTekst(tierNr) {
+  const eis = TIER_EISEN[tierNr] || {};
+  const tels = collectedPerTier();
+  const nodig = Object.keys(eis).map(function (tn) { return eis[tn] + "× T" + tn; }).join(" + ");
+  const nu = Object.keys(eis).map(function (tn) { return (tels[tn] || 0) + "/" + eis[tn] + " T" + tn; }).join(", ");
+  return fillTekst(t("tierGeblok"), { tier: tierNr, nodig: nodig, nu: nu });
+}
 
 // De beginstand van een nieuw spel
 const DEFAULT_STAAT = {
@@ -320,6 +349,7 @@ function beginKaart(id) {
   const k = kaart(id);
   if (!k) { toast(t("onbekendeKaart"), true); return; }
   if (!staat.tiers.includes(k.tier)) { toast(t("tierNietInSpel"), true); return; }
+  if (tierVergrendeld(k.tier)) { toast(tierEisTekst(k.tier), true); return; }
   if (staat.huidig) {
     if (!confirm(t("bevestigWissel"))) return;
   }
@@ -462,7 +492,7 @@ function renderNav() {
 /* ----- 5a. Setup-scherm (voor het spel begint) ----- */
 
 function renderSetup() {
-  const doelen = [100, 150, 200]
+  const doelen = [100, 150, 200, 300]
     .map(function (doel) {
       const actief = staat.puntendoel === doel ? " actief" : "";
       return '<button class="keuze' + actief + '" onclick="zetDoel(' + doel + ')">' + doel + "</button>";
@@ -762,11 +792,14 @@ function renderKaarten() {
   const tabs = staat.tiers
     .map(function (tierNr) {
       const actief = kaartTab === tierNr ? " actief" : "";
-      return '<button class="keuze' + actief + '" onclick="setKaartTab(' + tierNr + ')">T' + tierNr + "</button>";
+      const slot = tierVergrendeld(tierNr) ? " \ud83d\udd12" : "";
+      return '<button class="keuze' + actief + '" onclick="setKaartTab(' + tierNr + ')">T' + tierNr + slot + "</button>";
     })
     .join("");
 
-  const kaartHtml = KAARTEN.filter(function (k) { return k.tier === kaartTab; })
+  const kaartHtml = tierVergrendeld(kaartTab)
+    ? '<p class="mini zacht">\ud83d\udd12 ' + tierEisTekst(kaartTab) + "</p>"
+    : KAARTEN.filter(function (k) { return k.tier === kaartTab; })
     .map(function (k) {
       const routes = Object.keys(k.routes)
         .map(function (graad) {
