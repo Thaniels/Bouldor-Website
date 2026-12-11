@@ -76,9 +76,18 @@ function tierUnlocked(tier, cpt) {
   if (!e) return true;
   return Object.keys(e).every(function (t) { return !TIERS.includes(Number(t)) || (cpt[t] || 0) >= e[t]; });
 }
-function tierBonus(tt) {
+function tierBonus(tt, zwak) {
   let s = 0;
-  Object.keys(BONUS_PER_TIER).forEach(function (t) { const n = tt[t] || 0; BONUS_PER_TIER[t].forEach(function (p) { if (n >= p[0]) s += p[1]; }); });
+  Object.keys(BONUS_PER_TIER).forEach(function (t) {
+    const n = tt[t] || 0;
+    BONUS_PER_TIER[t].forEach(function (p) {
+      if (n >= p[0]) {
+        // set van 5 = +10 ALLEEN voor zwakke klimmers (<=5B); 6A krijgt dit niet
+        if (p[0] === 5 && p[1] === 10 && !zwak) return;
+        s += p[1];
+      }
+    });
+  });
   return s;
 }
 function gap(e, holds) {
@@ -107,7 +116,7 @@ function makeSpeler(naam, niveau, hunter) {
     maxDoelen: zwak ? (DOEL_MAX[DOEL] || 0) : 0,
     totaal: function () {
       const kp = this.verzameld.reduce(function (s, id) { const k = kaart(id); return s + (k ? k.punten : 0); }, 0);
-      return kp + tierBonus(this.perTier) + this.edelen.length * 30 + this.puntenBonus;
+      return kp + tierBonus(this.perTier, this.zwak) + this.edelen.length * 30 + this.puntenBonus;
     },
   };
 }
@@ -199,7 +208,7 @@ function speelPotje(seed, verbose) {
 const N = Number(process.argv[2] || 100);
 const VERBOSE = process.argv[3] === "verbose";
 console.log("=== Bouldor potje-sim: " + DOEL + "pt (" + TIERS.join("-") + "), 4 spelers: 2x 6A + 2x 5B ===");
-console.log("Mechanics: tier-eisen | route-kortingen [KORTING=" + (KORTING_AAN ? "aan" : "UIT") + "] | set-bonus 5=+10 [SIM_SETBONUS=" + (process.env.SIM_SETBONUS === "uit" ? "UIT" : "aan") + "] | persoonlijke doelen: max " + (DOEL_MAX[DOEL] || 0) + " per 5B-klimmer, +" + DOEL_PUNTEN + " pt per doel (ladder stuurt naar edele) | edelen auto-claim (" + (DOEL >= 150 ? "5 in spel" : "geen") + ") | per kaart 75% kans. Sterk-1 en Zwak-2 = edel-hunters.\n");
+console.log("Mechanics: tier-eisen | route-kortingen [KORTING=" + (KORTING_AAN ? "aan" : "UIT") + "] | set-bonus 5=+10 ALLEEN voor <=5B [SIM_SETBONUS=" + (process.env.SIM_SETBONUS === "uit" ? "UIT" : "aan") + "] | persoonlijke doelen: max " + (DOEL_MAX[DOEL] || 0) + " per 5B-klimmer, +" + DOEL_PUNTEN + " pt per doel (ladder stuurt naar edele) | edelen auto-claim (" + (DOEL >= 150 ? "5 in spel" : "geen") + ") | per kaart 75% kans. Sterk-1 en Zwak-2 = edel-hunters.\n");
 
 if (VERBOSE) {
   console.log("--- potje #1 verbose ---");
@@ -225,7 +234,7 @@ for (let seed = 1; seed <= N; seed++) {
   if (w.niveau === "6A") winSterk++; else winZwak++;
   totBeurten += g.beurten;
   g.spelers.forEach(function (s) {
-    const tb = tierBonus(s.perTier);
+    const tb = tierBonus(s.perTier, s.zwak);
     if (s.niveau === "6A") { routesS += s.routesGeprobeerd; ptS += s.totaal(); t3S += (s.perTier[3] || 0); setBonusS += tb; }
     else { routesZ += s.routesGeprobeerd; ptZ += s.totaal(); t3Z += (s.perTier[3] || 0); totDoelenZwak += s.doelenBehaald; setBonusZ += tb; }
     if (s.hunter) totEdelenHunter += s.edelen.length; else totEdelenNiet += s.edelen.length;
