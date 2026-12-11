@@ -25,6 +25,7 @@ const TEKST = {
     tiersInSpel: "Tiers in het spel",
     edelenInSpel: "Edelen in het spel",
     edelenHint: "Kies welke edelen op tafel liggen. Je kunt ze opeisen zodra je genoeg kaarten van de gevraagde holdkleuren hebt.",
+    edelenNietInVersie: "Edelen doen niet mee in de 100-punten versie (alleen vanaf 150 punten).",
     startSpel: "Start spel",
     herstart: "Spel wissen en opnieuw beginnen",
     bevestigHerstart: "Alles wissen en opnieuw beginnen? Je voortgang gaat verloren.",
@@ -85,6 +86,7 @@ const TEKST = {
     tiersInSpel: "Tiers in play",
     edelenInSpel: "Nobles in play",
     edelenHint: "Choose which nobles are on the table. You can claim one once you own enough cards of the required hold colours.",
+    edelenNietInVersie: "Nobles are not in play in the 100-point version (only from 150 points up).",
     startSpel: "Start game",
     herstart: "Erase game and start over",
     bevestigHerstart: "Erase everything and start over? Your progress will be lost.",
@@ -291,9 +293,22 @@ function tierBonus() {
   return totaal;
 }
 
-// Elke opgeeiste edele is 30 punten waard
+// Edelen doen alleen mee vanaf 150 punten; in de 100-punten versie zijn
+// ze helemaal niet in het spel (te ingewikkeld voor beginnende/jonge klimmers).
+function edelenToegestaan() {
+  return staat.puntendoel >= 150;
+}
+
+// Welke edelen liggen er daadwerkelijk op tafel in dit spel?
+function edelenInSpel() {
+  if (!edelenToegestaan()) return [];
+  return staat.edelen.slice();
+}
+
+// Elke opgeeiste edele is 30 punten waard (alleen edelen die in dit spel meedoen)
 function edelePunten() {
-  return staat.edelenGehaald.length * 30;
+  const inSpel = edelenInSpel();
+  return staat.edelenGehaald.filter(function (id) { return inSpel.includes(id); }).length * 30;
 }
 
 function totaalPunten() {
@@ -439,8 +454,10 @@ function legKaartNeer(id, reden) {
 }
 
 function opeisenEdele(edeleId) {
+  if (!edelenToegestaan()) return;
   const edele = EDELEN.find(function (e) { return e.id === edeleId; });
-  if (!edele || !edelenEisenBehaald(edele)) return;
+  if (!edele || !edelenInSpel().includes(edeleId)) return;
+  if (!edelenEisenBehaald(edele)) return;
   if (staat.edelenGehaald.includes(edeleId)) return;
   staat.edelenGehaald.push(edeleId);
   voegLogToe("⭐ " + edeleNaam(edele) + " (+30)");
@@ -562,10 +579,12 @@ function renderSetup() {
     '<p class="mini zacht" style="margin:8px 0 0">' + t("edelenHint") + "</p>" +
     "</div>" +
 
-    '<div class="paneel">' +
-    '<span class="label">' + t("edelenInSpel") + "</span>" +
-    '<div class="kolom">' + edeleKnoppen + "</div>" +
-    "</div>" +
+    (edelenToegestaan()
+      ? '<div class="paneel">' +
+        '<span class="label">' + t("edelenInSpel") + "</span>" +
+        '<div class="kolom">' + edeleKnoppen + "</div>" +
+        "</div>"
+      : '<div class="paneel"><p class="mini zacht" style="margin:0">⭐ ' + t("edelenNietInVersie") + "</p></div>") +
 
     '<button class="knop knop-primair" onclick="startSpel()">' + t("startSpel") + "</button>" +
     '<button class="link-knop" onclick="herstart()">' + t("herstart") + "</button>" +
@@ -581,6 +600,7 @@ function zetNaam(naam) {
 function zetDoel(doel) {
   staat.puntendoel = doel;
   staat.tiers = DOEL_TIERS[doel].slice();
+  if (doel < 150) { staat.edelen = []; staat.edelenGehaald = []; } // geen edelen in de 100pt-versie
   slaOp();
   renderAlles();
 }
@@ -599,6 +619,7 @@ function wisselTier(tierNr) {
 }
 
 function wisselEdele(edeleId) {
+  if (!edelenToegestaan()) return;
   const index = staat.edelen.indexOf(edeleId);
   if (index >= 0) staat.edelen.splice(index, 1);
   else staat.edelen.push(edeleId);
@@ -655,7 +676,7 @@ function renderOverzicht() {
     })
     .join("");
 
-  const edeleHtml = staat.edelen.map(function (edeleId) {
+  const edeleHtml = edelenInSpel().map(function (edeleId) {
     const edele = EDELEN.find(function (e) { return e.id === edeleId; });
     if (!edele) return "";
     const gehaald = staat.edelenGehaald.includes(edeleId);
@@ -713,7 +734,7 @@ function renderOverzicht() {
     '<div class="hold-rooster">' + holdVakken + "</div>" +
     "</div>" +
 
-    (staat.edelen.length
+    (edelenInSpel().length
       ? '<div class="paneel"><h2>⭐ ' + t("edelenLabel") + "</h2>" + edeleHtml + "</div>"
       : "")
   );

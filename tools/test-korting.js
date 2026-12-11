@@ -137,5 +137,20 @@ const t2Id = run(`KAARTEN.find(k => k.tier === 2).id`);
 run(`beginKaart(${JSON.stringify(t2Id)})`);
 check("T2-kaart met 0x T2 verzameld -> 0 korting", run("staat.huidig.korting.length") === 0, run("staat.huidig.korting.length"));
 
+console.log("== 7. Edelen: niet in de 100pt-versie, wel vanaf 150pt ==");
+zetSpel([1, 2], []);
+run(`staat.puntendoel = 100; staat.edelen = ["E1"]; staat.edelenGehaald = ["E1"];`);
+check("100pt: edelenToegestaan() = false", run("edelenToegestaan()") === false);
+check("100pt: edelenInSpel() leeg", run("edelenInSpel().length") === 0);
+check("100pt: edelePunten() = 0 ondanks gehaalde edele", run("edelePunten()") === 0);
+run(`opeisenEdele("E2")`);
+check("100pt: opeisenEdele geblokkeerd", run("staat.edelenGehaald.includes('E2')") === false);
+run(`staat.puntendoel = 150; staat.edelen = ["E1"]; staat.edelenGehaald = ["E1"];`);
+check("150pt: edelenToegestaan() = true", run("edelenToegestaan()") === true);
+check("150pt: edelenInSpel() = [E1]", run("JSON.stringify(edelenInSpel())") === '["E1"]');
+check("150pt: edelePunten() = 30", run("edelePunten()") === 30);
+run(`zetDoel(100)`);
+check("zetDoel(100) wist edelen + edelenGehaald", run("staat.edelen.length === 0 && staat.edelenGehaald.length === 0") === true);
+
 console.log(mislukt === 0 ? "\nALLE TESTS GESLAAGD ✔" : "\n" + mislukt + " TEST(S) MISLUKT ✘");
 process.exit(mislukt === 0 ? 0 : 1);

@@ -91,4 +91,5 @@ De site staat dan tussen je apps en opent op volledig scherm.
 
 ## Balance-simulatie
 - `node tools/balance-sim.js` — per puntendoel (100/150/200/300) x klimniveau x strategie (`punten` / `ontgrendel` / `edel` / `laag`): haalbaarheid, #kaarten, #routes geklommen, kaartpunten + tier-bonus + edelen (auto opgeëist, +30 per edele), dominante strategie per niveau. **Inclusief route-kortingen** (korting telt voor klimbaarheid, niet voor punten). Handig na elke wijziging in `data.js`.
-- `node tools/test-korting.js` — smoke-test voor de korting- en tier-eis-logica (delers per versie, T1-eruit- fix, auto-top op laagste grades).
+- `node tools/test-korting.js` — smoke-test voor de korting- en tier-eis-logica (delers per versie, T1-eruit- fix, auto-top op laagste grades, edelen geblokkeerd bij 100pt).
+- **Edelen (nobles) doen alleen mee vanaf 150 punten** — in de 100-punten versie zijn ze uitgeschakeld in de setup en tellen ze niet mee in de score (`edelenToegestaan()` in `app.js`; balance-sim spiegelt dit).

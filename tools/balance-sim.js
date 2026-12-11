@@ -100,6 +100,8 @@ function edeleGap(edele, holds) {
 // Simulatie. Strategie: "punten" | "ontgrendel" | "edel" | "laag"
 function simuleer(doel, niveau, strategie) {
   const tiers = DOEL_TIERS[doel];
+  // net als in de app: geen edelen in de 100pt-versie
+  const EDELEN_IN_SPEL = Number(doel) >= 150 ? EDELEN : [];
   const verzameld = [];
   const perTier = {};
   const holds = {};
@@ -126,7 +128,7 @@ function simuleer(doel, niveau, strategie) {
   while (totaal() < doel && guard++ < 500) {
     const t = tels();
     // edelen auto-opeisen zodra eisen gehaald
-    EDELEN.forEach(function (e) {
+    EDELEN_IN_SPEL.forEach(function (e) {
       if (!edelenGehaald.includes(e.id) && edeleGap(e, holds) === 0) edelenGehaald.push(e.id);
     });
     const kandidatures = KAARTEN.filter(function (k) {
@@ -145,7 +147,7 @@ function simuleer(doel, niveau, strategie) {
       keus = bron[0];
     } else if (strategie === "edel") {
       // mik op de edele met de kleinste gap
-      const open = EDELEN.filter(function (e) { return !edelenGehaald.includes(e.id); })
+      const open = EDELEN_IN_SPEL.filter(function (e) { return !edelenGehaald.includes(e.id); })
         .sort(function (a, b) { return edeleGap(a, holds) - edeleGap(b, holds); });
       const target = open[0];
       if (target && edeleGap(target, holds) <= 6) {
