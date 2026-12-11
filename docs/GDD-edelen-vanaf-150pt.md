@@ -23,3 +23,14 @@ eisen (8-9 kaarten van 3-4 holdkleuren) laat de balance-sim zien:
 
 In de app is opeisen handmatig (knop "Opeisen (+30)"), in tegenstelling tot Splendor
 (waar een noble automatisch "bezoekt"): in Bouldor is het een bewuste tactische keuze.
+
+## Tactische keuze = welke holdkleuren je klimt/pakt (niet het opeisen zelf)
+
+De strategische Entscheidung zit in het kiezen van kaarten met de holdkleur die je
+nodig hebt voor een edele (klimmen, pakken én reserveren in het fysieke spel) —
+daarom hebben kaarten een holdkleur. Het opeisen van de edele zelf is alleen de
+afrekening; in de app is dat handmatig (knop "Opeisen (+30)").
+
+In de app zie je daarom overal de holdkleur: op de klimkaart, in de kiezer-lijsten,
+in de aflegstapel, en in het edelen-paneel met live voortgang per kleur
+(bijv. "3× Yellow (2)"), plus het holdkleuren-overzicht in het Overzicht-tab.
