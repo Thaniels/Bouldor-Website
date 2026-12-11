@@ -68,6 +68,7 @@ const TEKST = {
     startSpelLog: "Spel gestart",
     geenNaam: "Speler",
     tierGeblok: "\ud83d\udd12 Tier {tier} nog geblokkeerd — nodig: {nodig} (nu: {nu})",
+    korting: "korting — deze route hoef je niet te klimmen",
   },
   en: {
     overzicht: "Overview",
@@ -127,6 +128,7 @@ const TEKST = {
     startSpelLog: "Game started",
     geenNaam: "Player",
     tierGeblok: "\ud83d\udd12 Tier {tier} still locked — need: {nodig} (have: {nu})",
+    korting: "discount — no need to climb this route",
   },
 };
 
@@ -197,7 +199,27 @@ function tierVergrendeld(tierNr) {
   const eis = TIER_EISEN[tierNr];
   if (!eis) return false;
   const tels = collectedPerTier();
-  return Object.keys(eis).some(function (tn) { return (tels[tn] || 0) < eis[tn]; });
+  return Object.keys(eis).some(function (tn) {
+    const t = Number(tn);
+    if (!staat.tiers.includes(t)) return false; // tier niet in spel -> eis vervalt (bv. T1 eruit bij T5)
+    return (tels[t] || 0) < eis[tn];
+  });
+}
+
+// ---------------- Route-kortingen (discounts per tier) ----------------
+// Laagste tier in het spel: elke verzamelde kaart = 1 route korting.
+// Tweede-laagste: 2 kaarten = 1 korting. Een-na-hoogste: 3 kaarten = 1 korting.
+// Hoogste tier: 4 kaarten = 1 korting. Korting treft de laagste grades eerst.
+function routeKorting(tierNr) {
+  const tiers = staat.tiers.slice().sort(function (a, b) { return a - b; });
+  const pos = tiers.indexOf(tierNr);
+  const len = tiers.length;
+  let deler = 3;
+  if (pos === 0) deler = 1;
+  else if (pos === len - 1) deler = 4;
+  else if (pos === 1) deler = 2;
+  const tels = collectedPerTier();
+  return Math.floor((tels[tierNr] || 0) / deler);
 }
 function fillTekst(sjabloon, map) {
   return sjabloon.replace(/\{(\w+)\}/g, function (_, sleutel) { return map[sleutel]; });
@@ -357,7 +379,15 @@ function beginKaart(id) {
   Object.keys(k.routes).forEach(function (graad) {
     for (let i = 0; i < k.routes[graad]; i++) routes.push(graad);
   });
-  staat.huidig = { id: id, routes: routes, pogingen: routes.map(function () { return []; }) };
+  // route-korting: de laagste grades hoeven niet geklommen te worden
+  const korting = Math.min(routeKorting(k.tier), routes.length);
+  const kortingIdx = routes
+    .map(function (g, i) { return i; })
+    .sort(function (a, b) { return GRADEN.indexOf(routes[a]) - GRADEN.indexOf(routes[b]); })
+    .slice(0, korting);
+  const pogingen = routes.map(function () { return []; });
+  kortingIdx.forEach(function (i) { pogingen[i] = ["top"]; });
+  staat.huidig = { id: id, routes: routes, pogingen: pogingen, korting: kortingIdx };
   voegLogToe(t("begon") + " " + id);
   sluitCamera();
   modalOpen = null;
@@ -708,6 +738,7 @@ function renderKlim() {
       const pogingen = staat.huidig.pogingen[i];
       const isTop = pogingen.includes("top");
       const klaar = isTop || pogingen.length >= 3;
+      const isKorting = (staat.huidig.korting || []).indexOf(i) >= 0;
 
       const stippen = [0, 1, 2]
         .map(function (n) {
@@ -723,7 +754,7 @@ function renderKlim() {
         '<span class="vet">' + t("route") + " " + (i + 1) + "</span>" +
         '<span class="route-graad">' + t("graad") + " " + graad + "</span>" +
         "</div>" +
-        '<div class="poging-stippen">' + stippen + '<span class="mini zacht">' + (isTop ? "✓" : pogingen.length + "/3") + "</span></div>" +
+        '<div class="poging-stippen">' + stippen + '<span class="mini zacht">' + (isTop ? (isKorting ? "🏷️ korting" : "✓") : pogingen.length + "/3") + "</span></div>" +
         '<div class="poging-knoppen">' +
         '<button class="knop knop-goed" ' + (klaar ? "disabled" : "") + ' onclick="logPoging(' + i + ',\'top\')">' + t("top") + "</button>" +
         '<button class="knop knop-fout" ' + (klaar ? "disabled" : "") + ' onclick="logPoging(' + i + ',\'fail\')">' + t("gezakt") + "</button>" +

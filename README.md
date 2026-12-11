@@ -78,6 +78,17 @@ De site staat dan tussen je apps en opent op volledig scherm.
 - Instelbaar per versie via het puntendoel: 100→T1-2, 150→T1-3, 200→T1-4, 300→T2-5 (bij 300 valt **Tier 1 automatisch af**).
 - Een tier is pas te kiezen/scanbaar als aan `TIER_EISEN` in `data.js` is voldaan: T2 = 3×T1, T3 = 5×T1+3×T2, T4 = 5×T2+2×T3, T5 = 3×T3+2×T4.
 - Geblokkeerde tiers tonen 🔒 in de Kaarten-tab en geven een toast met de eis bij scannen/kiezen.
+- Een eis over een tier die **niet in het spel zit vervalt automatisch** (bij de 300pt-versie valt T1 af, dus is T2 meteen vrij — anders zou het spel onhaalbaar zijn).
+
+## Route-kortingen (discount-mechanic)
+- Per gekozen kaart geldt een korting op basis van hoeveel kaarten je **van diezelfde tier** al hebt verzameld:
+  - laagste tier in het spel: **1 kaart = 1 route korting**
+  - tweede-laagste tier: **2 kaarten = 1 route korting**
+  - een-na-hoogste tier: **3 kaarten = 1 route korting**
+  - hoogste tier: **4 kaarten = 1 route korting**
+- De korting treft altijd de **laagste-grade route(s)** van de kaart; ze hoeven niet geklommen te worden en het effect **stapelt** (bij 2 tiers telt de bovenste als "hoogste", bij 3 tiers de middelste als "tweede-laagste").
+- In de app zie je dit als 🏷️ korting (route staat meteen op top, knoppen uitgeschakeld). Logica: `routeKorting()` in `app.js`; test: `node tools/test-korting.js`.
 
 ## Balance-simulatie
-- `node tools/balance-sim.js` — per puntendoel (100/150/200/300) x klimniveau x strategie (punten vs ontgrendel): hoeveel kaarten tot het doel, tier-verdeling, maxmogelijk. Handig na elke wijziging in `data.js`.
+- `node tools/balance-sim.js` — per puntendoel (100/150/200/300) x klimniveau x strategie (punten vs ontgrendel): hoeveel kaarten/routes tot het doel, tier-verdeling, maxmogelijk — **inclusief route-kortingen** (korting telt voor klimbaarheid, niet voor punten). Handig na elke wijziging in `data.js`.
+- `node tools/test-korting.js` — smoke-test voor de korting- en tier-eis-logica (delers per versie, T1-eruit- fix, auto-top op laagste grades).

@@ -207,6 +207,9 @@ const BONUS_PER_TIER = {
   4: [[5, 20], [10, 25]],
 };
 
+// Volgorde van alle grades (laag -> hoog), o.a. voor sorteren bij kortingen
+const GRADEN = ["3", "4", "5A", "5B", "5C", "6A", "6B", "6C", "7A", "7B"];
+
 // ---------------- TIER-VERSISTEN (toegangsvoorwaarden per tier) ----------------
 // Om kaarten van een tier te mogen pakken/klimmen, moeten er zoveel kaarten
 // van lagere tiers zijn verzameld. (T1 is altijd vrij; bij T5 vervalt T1.)

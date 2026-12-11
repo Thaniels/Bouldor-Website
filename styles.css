@@ -550,3 +550,13 @@ main {
 .afleg-img { width: 34px; height: auto; border-radius: 6px; flex-shrink: 0; }
 .qr-afbeelding { width: 72px; height: auto; border-radius: 8px; }
 .edele-img { display: block; width: 64px; border-radius: 10px; margin-bottom: 8px; background: var(--paneel-donker); }
+
+/* ---------------- Route-korting badge ---------------- */
+.korting-badge {
+  background: var(--accent);
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}

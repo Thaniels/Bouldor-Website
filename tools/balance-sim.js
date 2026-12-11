@@ -5,8 +5,14 @@
 //  Voor elk puntendoel (100/150/200/300) en de tiers daarbij:
 //  simuleer een "greedy" speler op klimniveau X (max grade die
 //  hij/zij top't): kies steeds de kaart met de meeste punten die
-//  (a) in het spel zit, (b) ontgrendeld is volgens TIER_EISEN,
-//  (c) waarvan alle routes te klimmen zijn (grade <= niveau).
+//  (a) in het spel zit, (b) ontgrendeld is volgens TIER_EISEN
+//  (tiers die niet in het spel zitten tellen niet mee, zie app),
+//  (c) waarvan alle routes te klimmen zijn (grade <= niveau),
+//  (d) met route-korting: de laagste-grade routes van de gekozen
+//  tier hoeven niet geklommen te worden (1 kaart = 1 korting in
+//  de laagste tier, 2 kaarten = 1 in de tweede-laagste, 3 in de
+//  een-na-hoogste, 4 in de hoogste tier). Korting telt alleen
+//  voor klimbaarheid, niet voor punten.
 //
 //  Rapport: hoeveel kaarten nodig tot het doel, welke tiers
 //  dominant zijn, punten per route per tier, en of zwakkere
@@ -35,10 +41,45 @@ function climbbaar(k, niveau) {
   return Object.keys(k.routes).every(function (g) { return gradeRank[g] <= gradeRank[niveau]; });
 }
 
-function tierUnlocked(tier, collectedPerTier) {
+// Zelfde regel als routeKorting() in app.js
+function routeKorting(tier, tiers, collectedPerTier) {
+  const gesorteerd = tiers.slice().sort(function (a, b) { return a - b; });
+  const pos = gesorteerd.indexOf(tier);
+  const len = gesorteerd.length;
+  let deler = 3;
+  if (pos === 0) deler = 1;
+  else if (pos === len - 1) deler = 4;
+  else if (pos === 1) deler = 2;
+  return Math.floor((collectedPerTier[tier] || 0) / deler);
+}
+
+// routes die echt geklommen moeten worden (laagste grades vallen af door korting)
+function effectieveRoutes(k, tiers, collectedPerTier) {
+  const routes = [];
+  Object.keys(k.routes).forEach(function (g) {
+    for (let i = 0; i < k.routes[g]; i++) routes.push(g);
+  });
+  const korting = Math.min(routeKorting(k.tier, tiers, collectedPerTier), routes.length);
+  return routes
+    .map(function (g, i) { return i; })
+    .sort(function (a, b) { return gradeRank[routes[a]] - gradeRank[routes[b]]; })
+    .slice(korting)
+    .map(function (i) { return routes[i]; });
+}
+
+function klimbaarMetKorting(k, niveau, tiers, collectedPerTier) {
+  return effectieveRoutes(k, tiers, collectedPerTier).every(function (g) { return gradeRank[g] <= gradeRank[niveau]; });
+}
+
+// Zelfde regel als tierVergrendeld() in app.js: eis over een tier die
+// niet in het spel zit vervalt (bv. T1-eis van T2 in de 300pt-versie)
+function tierUnlocked(tier, collectedPerTier, tiers) {
   const eis = TIER_EISEN[tier];
   if (!eis) return true;
-  return Object.keys(eis).every(function (t) { return (collectedPerTier[t] || 0) >= eis[t]; });
+  return Object.keys(eis).every(function (t) {
+    if (!tiers.includes(Number(t))) return true;
+    return (collectedPerTier[t] || 0) >= eis[t];
+  });
 }
 
 // Simulatie met strategie: "punten" (hoogste punten eerst) of "ontgrendel" (rush de siguiente tier)
@@ -57,17 +98,18 @@ function simuleer(doel, niveau, strategie) {
     }
     return t;
   };
+  let routesGeklommen = 0;
   while (punten < doel && guard++ < 500) {
     const t = tels();
     const kandidatures = KAARTEN.filter(function (k) {
       return tiers.includes(k.tier) && !verzameld.includes(k.id) &&
-        tierUnlocked(k.tier, t) && climbbaar(k, niveau);
+        tierUnlocked(k.tier, t, tiers) && klimbaarMetKorting(k, niveau, tiers, t);
     });
     if (!kandidatures.length) break;
     let keus;
     if (strategie === "ontgrendel") {
       // als een hogere tier in het spel zit die nu nog locked is: pak de goedkoopste kaart die helpt ontgrendelen
-      const lockedHigher = tiers.some(function (tn) { return tn > 0 && !tierUnlocked(tn, t) && KAARTEN.some(function (k) { return k.tier === tn && climbbaar(k, niveau); }); });
+      const lockedHigher = tiers.some(function (tn) { return !tierUnlocked(tn, t, tiers) && KAARTEN.some(function (k) { return k.tier === tn && klimbaarMetKorting(k, niveau, tiers, t); }); });
       if (lockedHigher) {
         // sorteer op: mayoría "nuttig" voor ontgrendelen = Kaart met minste routes (goedkoop), anders meeste punten
         kandidatures.sort(function (a, b) {
@@ -86,9 +128,10 @@ function simuleer(doel, niveau, strategie) {
     }
     verzameld.push(keus.id);
     punten += keus.punten;
+    routesGeklommen += effectieveRoutes(keus, tiers, t).length;
     perTier[keus.tier] = (perTier[keus.tier] || 0) + 1;
   }
-  return { ok: punten >= doel, kaarten: verzameld.length, punten: punten, perTier: perTier };
+  return { ok: punten >= doel, kaarten: verzameld.length, punten: punten, perTier: perTier, routes: routesGeklommen };
 }
 
 // maximaal haalbare punten in een versie (als je alles mag klimmen)
@@ -114,8 +157,8 @@ for (let t = 1; t <= 5; t++) {
 
 // ---- simulatie per versie x klimniveau x strategie ----
 const NIVEAUS = ["4", "5A", "5B", "5C", "6A", "6B", "6C", "7A", "7B"];
-console.log("\n=== Simulatie per versie (doel) x klimniveau x strategie ===");
-console.log("doel | niveau | strat    | haalbaar | #kaarten | punten | tier-verdeling | maxmogelijk");
+console.log("\n=== Simulatie per versie (doel) x klimniveau x strategie (incl. route-korting) ===");
+console.log("doel | niveau | strat    | haalbaar | #kaarten | #routes | punten | tier-verdeling | maxmogelijk");
 for (const doel of Object.keys(DOEL_TIERS)) {
   for (const niveau of NIVEAUS) {
     for (const strat of ["punten", "ontgrendel"]) {
@@ -123,7 +166,7 @@ for (const doel of Object.keys(DOEL_TIERS)) {
       const verd = Object.keys(r.perTier).sort().map(function (t) { return "T" + t + ":" + r.perTier[t]; }).join(" ");
       console.log(
         String(doel).padStart(4) + " | " + niveau.padStart(3) + "  | " + strat.padEnd(8) + " | " + (r.ok ? "  JA  " : "  NEE ") +
-        "  | " + String(r.kaarten).padStart(4) + "   | " + String(r.punten).padStart(3) + "  | " + verd +
+        "  | " + String(r.kaarten).padStart(4) + "   | " + String(r.routes).padStart(4) + "    | " + String(r.punten).padStart(3) + "  | " + verd +
         " | " + maxPunten(Number(doel), niveau)
       );
     }
@@ -131,11 +174,12 @@ for (const doel of Object.keys(DOEL_TIERS)) {
 }
 
 // ---- zwakkere klimmers in hogere versies ----
-console.log("\n=== Zwakkere klimmers in hogere versies (strategie: ontgrendel) ===");
+console.log("\n=== Zwakkere klimmers in hogere versies (strategie: ontgrendel, incl. korting) ===");
 for (const doel of [150, 200, 300]) {
   for (const niveau of ["4", "5A", "5B", "5C"]) {
     const r = simuleer(doel, niveau, "ontgrendel");
     console.log("doel " + String(doel).padStart(3) + " | niveau " + niveau.padStart(3) + " | " +
-      (r.ok ? "haalbaar in " + r.kaarten + " kaarten (" + r.punten + " pt)" : "ONHAALBAAR (max " + r.punten + " pt in " + r.kaarten + " kaarten; maxmogelijk=" + maxPunten(doel, niveau) + ")"));
+      (r.ok ? "haalbaar in " + r.kaarten + " kaarten, " + r.routes + " routes geklommen (" + r.punten + " pt)" :
+              "ONHAALBAAR (max " + r.punten + " pt in " + r.kaarten + " kaarten, " + r.routes + " routes; maxmogelijk=" + maxPunten(doel, niveau) + ")"));
   }
 }
