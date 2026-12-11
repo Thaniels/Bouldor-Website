@@ -81,12 +81,12 @@ De site staat dan tussen je apps en opent op volledig scherm.
 - Een eis over een tier die **niet in het spel zit vervalt automatisch** (bij de 300pt-versie valt T1 af, dus is T2 meteen vrij — anders zou het spel onhaalbaar zijn).
 
 ## Route-kortingen (discount-mechanic)
-- Per gekozen kaart geldt een korting op basis van hoeveel kaarten je **van diezelfde tier** al hebt verzameld:
-  - laagste tier in het spel: **1 kaart = 1 route korting**
-  - tweede-laagste tier: **2 kaarten = 1 route korting**
-  - een-na-hoogste tier: **3 kaarten = 1 route korting**
-  - hoogste tier: **4 kaarten = 1 route korting**
-- De korting treft altijd de **laagste-grade route(s)** van de kaart; ze hoeven niet geklommen te worden en het effect **stapelt** (bij 2 tiers telt de bovenste als "hoogste", bij 3 tiers de middelste als "tweede-laagste").
+- Per gekozen kaart geldt een korting op basis van hoeveel kaarten je **van diezelfde tier** al hebt verzameld. De deler is de **positie van de tier in het spel, geteld vanaf de laagste tier** (1-based):
+  - 100pt (T1,T2): T1 = **1 kaart = 1 korting**, T2 = **2 kaarten = 1 korting**
+  - 150pt (T1,T2,T3): T1 = 1, T2 = 2, T3 = **3 kaarten = 1 korting**
+  - 200pt (T1-T4): 1, 2, 3, **4 kaarten = 1 korting**
+  - 300pt (T2-T5, T1 eruit): T2 = 1, T3 = 2, T4 = 3, T5 = **4 kaarten = 1 korting**
+- De korting treft altijd de **laagste-grade route(s)** van de kaart, hoeft niet geklommen te worden, en het effect **stapelt**. De korting is **exclusief voor de eigen tier** — kaarten van T1 geven géén korting op T2-kaarten.
 - In de app zie je dit als 🏷️ korting (route staat meteen op top, knoppen uitgeschakeld). Logica: `routeKorting()` in `app.js`; test: `node tools/test-korting.js`.
 
 ## Balance-simulatie

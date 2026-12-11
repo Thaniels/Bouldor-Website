@@ -9,10 +9,11 @@
 //  (tiers die niet in het spel zitten tellen niet mee, zie app),
 //  (c) waarvan alle routes te klimmen zijn (grade <= niveau),
 //  (d) met route-korting: de laagste-grade routes van de gekozen
-//  tier hoeven niet geklommen te worden (1 kaart = 1 korting in
-//  de laagste tier, 2 kaarten = 1 in de tweede-laagste, 3 in de
-//  een-na-hoogste, 4 in de hoogste tier). Korting telt alleen
-//  voor klimbaarheid, niet voor punten.
+//  tier hoeven niet geklommen te worden. Deler = 1-based positie
+//  van de tier vanaf de laagste tier in het spel (laagste=1,
+//  dan 2, 3, 4; bijv. 100pt: T1=1,T2=2 - 300pt: T2=1..T5=4).
+//  Korting is exclusief per tier en telt alleen voor klimbaarheid,
+//  niet voor punten.
 //
 //  Rapport: hoeveel kaarten nodig tot het doel, welke tiers
 //  dominant zijn, punten per route per tier, en of zwakkere
@@ -41,16 +42,12 @@ function climbbaar(k, niveau) {
   return Object.keys(k.routes).every(function (g) { return gradeRank[g] <= gradeRank[niveau]; });
 }
 
-// Zelfde regel als routeKorting() in app.js
+// Zelfde regel als routeKorting() in app.js: deler = 1-based positie vanaf de laagste tier
 function routeKorting(tier, tiers, collectedPerTier) {
   const gesorteerd = tiers.slice().sort(function (a, b) { return a - b; });
   const pos = gesorteerd.indexOf(tier);
-  const len = gesorteerd.length;
-  let deler = 3;
-  if (pos === 0) deler = 1;
-  else if (pos === len - 1) deler = 4;
-  else if (pos === 1) deler = 2;
-  return Math.floor((collectedPerTier[tier] || 0) / deler);
+  if (pos < 0) return 0;
+  return Math.floor((collectedPerTier[tier] || 0) / (pos + 1));
 }
 
 // routes die echt geklommen moeten worden (laagste grades vallen af door korting)

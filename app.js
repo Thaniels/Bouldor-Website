@@ -207,17 +207,18 @@ function tierVergrendeld(tierNr) {
 }
 
 // ---------------- Route-kortingen (discounts per tier) ----------------
-// Laagste tier in het spel: elke verzamelde kaart = 1 route korting.
-// Tweede-laagste: 2 kaarten = 1 korting. Een-na-hoogste: 3 kaarten = 1 korting.
-// Hoogste tier: 4 kaarten = 1 korting. Korting treft de laagste grades eerst.
+// Regel: de deler = positie van de tier in het spel, geteld vanaf de laagste
+// tier (1-based). Dus laagste tier: 1 kaart = 1 route korting; tweede-laagste:
+// 2 kaarten = 1 korting; derde: 3 kaarten; hoogste: 4 kaarten (bij 4 tiers).
+// Bijv. 100pt (T1,T2): T1=1, T2=2.  150pt (T1,T2,T3): T1=1, T2=2, T3=3.
+// 300pt (T2,T3,T4,T5): T2=1, T3=2, T4=3, T5=4.
+// De korting geldt ALLEEN voor kaarten van diezelfde tier (geen overdracht)
+// en treft de laagste grades eerst. Effect stapelt.
 function routeKorting(tierNr) {
   const tiers = staat.tiers.slice().sort(function (a, b) { return a - b; });
   const pos = tiers.indexOf(tierNr);
-  const len = tiers.length;
-  let deler = 3;
-  if (pos === 0) deler = 1;
-  else if (pos === len - 1) deler = 4;
-  else if (pos === 1) deler = 2;
+  if (pos < 0) return 0;
+  const deler = pos + 1;
   const tels = collectedPerTier();
   return Math.floor((tels[tierNr] || 0) / deler);
 }

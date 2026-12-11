@@ -71,7 +71,7 @@ console.log("== 1. routeKorting: delers per positie in het spel ==");
 zetSpel([1, 2, 3], idsVanTier(1, 5).concat(idsVanTier(2, 4)).concat(idsVanTier(3, 8)));
 check("T1 (laagste) met 5 kaarten -> 5 kortingen (deler 1)", run("routeKorting(1)") === 5, run("routeKorting(1)"));
 check("T2 (tweede-laagste) met 4 kaarten -> 2 kortingen (deler 2)", run("routeKorting(2)") === 2, run("routeKorting(2)"));
-check("T3 (hoogste) met 8 kaarten -> 2 kortingen (deler 4)", run("routeKorting(3)") === 2, run("routeKorting(3)"));
+check("T3 (3e-laagste in 3-tier spel) met 8 kaarten -> 2 kortingen (deler 3)", run("routeKorting(3)") === 2, run("routeKorting(3)"));
 
 // 300pt-versie: tiers [2,3,4,5] -> T2=laagste(1), T3=2, T4=een-na-hoogste(3), T5=hoogste(4)
 zetSpel([2, 3, 4, 5], idsVanTier(2, 3).concat(idsVanTier(3, 5)).concat(idsVanTier(4, 7)).concat(idsVanTier(5, 9)));
@@ -79,11 +79,18 @@ check("300-versie T2 (laagste) met 3 kaarten -> 3 (deler 1)", run("routeKorting(
 check("300-versie T3 met 5 kaarten -> 2 (deler 2)", run("routeKorting(3)") === 2, run("routeKorting(3)"));
 check("300-versie T4 met 7 kaarten -> 2 (deler 3)", run("routeKorting(4)") === 2, run("routeKorting(4)"));
 check("300-versie T5 met 9 kaarten -> 2 (deler 4)", run("routeKorting(5)") === 2, run("routeKorting(5)"));
+// geen overdracht: T1-kaarten geven geen korting op T2-kaarten
+zetSpel([1, 2], idsVanTier(1, 10));
+check("alleen T1-kaarten -> T2 krijgt 0 korting (geen overdracht)", run("routeKorting(2)") === 0, run("routeKorting(2)"));
 
-// 100pt-versie: tiers [1,2] -> T1=laagste(1), T2=hoogste(4)  (bij 2 tiers wint "hoogste" van "tweede-laagste")
+// 100pt-versie: tiers [1,2] -> deler = positie+1: T1=1, T2=2
 zetSpel([1, 2], idsVanTier(1, 3).concat(idsVanTier(2, 4)));
 check("100-versie T1 met 3 kaarten -> 3 (deler 1)", run("routeKorting(1)") === 3, run("routeKorting(1)"));
-check("100-versie T2 met 4 kaarten -> 1 (deler 4, hoogste)", run("routeKorting(2)") === 1, run("routeKorting(2)"));
+check("100-versie T2 met 4 kaarten -> 2 (deler 2)", run("routeKorting(2)") === 2, run("routeKorting(2)"));
+// 200pt-versie: tiers [1,2,3,4] -> delers 1,2,3,4
+zetSpel([1, 2, 3, 4], idsVanTier(1, 2).concat(idsVanTier(2, 4)).concat(idsVanTier(3, 9)).concat(idsVanTier(4, 8)));
+check("200-versie T3 met 9 kaarten -> 3 (deler 3)", run("routeKorting(3)") === 3, run("routeKorting(3)"));
+check("200-versie T4 met 8 kaarten -> 2 (deler 4)", run("routeKorting(4)") === 2, run("routeKorting(4)"));
 
 console.log("== 2. tierVergrendeld negeert tiers die niet in het spel zitten ==");
 zetSpel([2, 3, 4, 5], []);
