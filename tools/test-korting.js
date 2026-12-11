@@ -169,5 +169,31 @@ check("tweede aanroep doet niets (al opgeëist)", run("autoOpeisenEdelen()") ===
 run(`staat.puntendoel = 100;`);
 check("100pt: autoOpeisenEdelen() geblokkeerd (retourneert 0)", run("autoOpeisenEdelen()") === 0);
 
+console.log("== 9. NiveauMax5B: lock in T1-2, T3+ geblokkeerd, set-5 alleen voor 5B ==");
+zetSpel([1, 2, 3], []);
+run(`staat.puntendoel = 150; staat.niveauMax5B = false; staat.tiers = [1,2,3]; staat.huidig = null;`);
+check("standaard: niveauMax5B = false", run("staat.niveauMax5B") === false);
+run(`wisselNiveauMax5B(true)`);
+check("aanvinken -> tiers gelocked op [1,2]", run("JSON.stringify(staat.tiers)") === "[1,2]");
+run(`wisselTier(3)`);
+check("wisselTier(3) geblokkeerd", run("staat.tiers.includes(3)") === false);
+run(`zetDoel(300)`);
+check("zetDoel(300) houdt tiers [1,2] (geen T3+)", run("JSON.stringify(staat.tiers)") === "[1,2]");
+const t3id = run(`KAARTEN.find(k => k.tier === 3).id`);
+run(`beginKaart(${JSON.stringify(t3id)})`);
+check("beginKaart T3-kaart geblokkeerd voor 5B", run("staat.huidig === null") === true);
+const t1id = run(`KAARTEN.find(k => k.tier === 1).id`);
+run(`beginKaart(${JSON.stringify(t1id)})`);
+check("beginKaart T1-kaart wél toegestaan", run("staat.huidig !== null && staat.huidig.id") === t1id);
+// set-5 bonus: 5 T1 kaarten -> zonder vlag 5pt ([3,5]), mét vlag +10 = 15pt
+run(`staat.huidig = null; staat.niveauMax5B = false; staat.verzameld = KAARTEN.filter(k => k.tier === 1).map(k => k.id).slice(0, 5);`);
+check("5x T1 zonder 5B-vlag: tierBonus = 5 (geen set-5)", run("tierBonus()") === 5);
+run(`staat.niveauMax5B = true;`);
+check("5x T1 mét 5B-vlag: tierBonus = 15 (set-5 +10 erbij)", run("tierBonus()") === 15);
+run(`zetDoel(150)`); // puntendoel terugzetten (zat op 300)
+run(`wisselNiveauMax5B(false)`);
+check("uitvinken -> tiers terug naar DOEL_TIERS[150]", run("JSON.stringify(staat.tiers)") === "[1,2,3]");
+check("5x T1 zonder vlag opnieuw: tierBonus = 5", run("tierBonus()") === 5);
+
 console.log(mislukt === 0 ? "\nALLE TESTS GESLAAGD ✔" : "\n" + mislukt + " TEST(S) MISLUKT ✘");
 process.exit(mislukt === 0 ? 0 : 1);

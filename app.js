@@ -26,6 +26,9 @@ const TEKST = {
     edelenInSpel: "Edelen in het spel",
     edelenHint: "Kies welke edelen op tafel liggen. Je kunt ze opeisen zodra je genoeg kaarten van de gevraagde holdkleuren hebt.",
     edelenNietInVersie: "Edelen doen niet mee in de 100-punten versie (alleen vanaf 150 punten).",
+    niveau5BLabel: "Mijn niveau is niet hoger dan 5B",
+    niveau5BHint: "Je speelt locked in Tier 1–2 (geen T3/T4/T5 kaarten) en krijgt de bonus voor zwakkere klimmers (set van 5 = +10, persoonlijke doelen).",
+    tierGeblokNiveau: "Als 5B-klimmer kun je geen Tier {tier} kaarten klimmen",
     edeleAuto: "⬡ {naam} automatisch opgeëist! (+30)",
     startSpel: "Start spel",
     herstart: "Spel wissen en opnieuw beginnen",
@@ -88,6 +91,9 @@ const TEKST = {
     edelenInSpel: "Nobles in play",
     edelenHint: "Choose which nobles are on the table. You can claim one once you own enough cards of the required hold colours.",
     edelenNietInVersie: "Nobles are not in play in the 100-point version (only from 150 points up).",
+    niveau5BLabel: "My level is not above 5B",
+    niveau5BHint: "You are locked into Tier 1-2 (no T3/T4/T5 cards) and get the weaker-climber bonuses (set of 5 = +10, personal goals).",
+    tierGeblokNiveau: "As a 5B climber you cannot climb Tier {tier} cards",
     edeleAuto: "⬡ {name} claimed automatically! (+30)",
     startSpel: "Start game",
     herstart: "Erase game and start over",
@@ -244,6 +250,7 @@ const DEFAULT_STAAT = {
   speler: "",
   puntendoel: 150,
   tiers: [1, 2, 3],
+  niveauMax5B: false,
   edelen: [],
   tab: "klim",
   huidig: null,
@@ -289,6 +296,8 @@ function tierBonus() {
       return kaart(id) && kaart(id).tier === Number(tierNr);
     }).length;
     BONUS_PER_TIER[tierNr].forEach(function (paar) {
+      // set van 5 = +10 ALLEEN voor zwakke klimmers (niveauMax5B)
+      if (paar[0] === 5 && paar[1] === 10 && !staat.niveauMax5B) return;
       if (aantal >= paar[0]) totaal += paar[1];
     });
   });
@@ -388,6 +397,7 @@ function herstart() {
 function beginKaart(id) {
   const k = kaart(id);
   if (!k) { toast(t("onbekendeKaart"), true); return; }
+  if (staat.niveauMax5B && k.tier > 2) { toast(fillTekst(t("tierGeblokNiveau"), { tier: k.tier }), true); return; }
   if (!staat.tiers.includes(k.tier)) { toast(t("tierNietInSpel"), true); return; }
   if (tierVergrendeld(k.tier)) { toast(tierEisTekst(k.tier), true); return; }
   if (staat.huidig) {
@@ -571,9 +581,15 @@ function renderSetup() {
   const tierKnoppen = [1, 2, 3, 4, 5]
     .map(function (tierNr) {
       const actief = staat.tiers.includes(tierNr) ? " actief" : "";
-      return '<button class="keuze' + actief + '" onclick="wisselTier(' + tierNr + ')">T' + tierNr + "</button>";
+      const uit = staat.niveauMax5B ? " disabled" : "";
+      return '<button class="keuze' + actief + '"' + uit + ' onclick="wisselTier(' + tierNr + ')">T' + tierNr + "</button>";
     })
     .join("");
+
+  const niveau5BBox = '<label class="rij" style="gap:8px;align-items:center;margin-top:10px">' +
+    '<input type="checkbox"' + (staat.niveauMax5B ? " checked" : "") + ' onchange="wisselNiveauMax5B(this.checked)" />' +
+    '<span class="mini">' + t("niveau5BLabel") + "</span></label>" +
+    '<p class="mini zacht" style="margin:4px 0 0">' + t("niveau5BHint") + "</p>";
 
   const edeleKnoppen = EDELEN.map(function (edele) {
     const actief = staat.edelen.includes(edele.id) ? " actief" : "";
@@ -597,6 +613,7 @@ function renderSetup() {
     '<div class="rij">' + doelen + "</div>" +
     '<span class="label">' + t("tiersInSpel") + "</span>" +
     '<div class="rij">' + tierKnoppen + "</div>" +
+    niveau5BBox +
     '<p class="mini zacht" style="margin:8px 0 0">' + t("edelenHint") + "</p>" +
     "</div>" +
 
@@ -620,13 +637,22 @@ function zetNaam(naam) {
 
 function zetDoel(doel) {
   staat.puntendoel = doel;
-  staat.tiers = DOEL_TIERS[doel].slice();
+  if (!staat.niveauMax5B) staat.tiers = DOEL_TIERS[doel].slice(); // 5B blijft gelocked in T1-2
   if (doel < 150) { staat.edelen = []; staat.edelenGehaald = []; } // geen edelen in de 100pt-versie
   slaOp();
   renderAlles();
 }
 
+function wisselNiveauMax5B(aan) {
+  staat.niveauMax5B = !!aan;
+  // 5B-klimmer is locked in Tier 1-2
+  staat.tiers = staat.niveauMax5B ? [1, 2] : DOEL_TIERS[staat.puntendoel].slice();
+  slaOp();
+  renderAlles();
+}
+
 function wisselTier(tierNr) {
+  if (staat.niveauMax5B) return; // gelocked in T1-2
   const lijst = staat.tiers;
   const index = lijst.indexOf(tierNr);
   if (index >= 0) {
