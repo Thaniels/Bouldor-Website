@@ -83,13 +83,27 @@ function gap(e, holds) {
 function kaart(id) { return KAARTEN.find(function (x) { return x.id === id; }); }
 
 // ---- persoonlijke doelen (alleen niveau <= 5B) ----
-const PERS_DOELEN = [
+// env-tuning voor de sweep: SIM_DOEL_BONUS (extra routes per doel), SIM_DOEL_PUNTEN (>0 = punten ipv korting),
+// SIM_DOELEN=easy (makkelijke doelen eerst), SIM_START_KORTING (weak begint met X gratis route-kortingen)
+const DOEL_BONUS = Number(process.env.SIM_DOEL_BONUS || 1);
+const DOEL_PUNTEN = Number(process.env.SIM_DOEL_PUNTEN || 0);
+const START_KORTING = Number(process.env.SIM_START_KORTING || 0);
+const GRADE_OFFSET = Number(process.env.SIM_MAXGRADE_OFFSET || 0); // 5B klimmer mag dan bv. 5C-routes proberen
+const PERS_DOELEN_STD = [
   { id: "5x T1 kaarten", check: function (sp) { return (sp.perTier[1] || 0) >= 5; } },
   { id: "1x T2 kaart", check: function (sp) { return (sp.perTier[2] || 0) >= 1; } },
   { id: "3x zelfde holdkleur", check: function (sp) { return Object.keys(sp.holds).some(function (c) { return sp.holds[c] >= 3; }); } },
   { id: "3 kaarten totaal", check: function (sp) { return sp.verzameld.length >= 3; } },
   { id: "5 pt uit T1-kaarten", check: function (sp) { return sp.verzameld.filter(function (id) { const k = kaart(id); return k && k.tier === 1; }).reduce(function (s, id) { return s + kaart(id).punten; }, 0) >= 5; } },
 ];
+const PERS_DOELEN_EASY = [
+  { id: "3 kaarten totaal", check: function (sp) { return sp.verzameld.length >= 3; } },
+  { id: "5x T1 kaarten", check: function (sp) { return (sp.perTier[1] || 0) >= 5; } },
+  { id: "1x T2 kaart", check: function (sp) { return (sp.perTier[2] || 0) >= 1; } },
+  { id: "3x zelfde holdkleur", check: function (sp) { return Object.keys(sp.holds).some(function (c) { return sp.holds[c] >= 3; }); } },
+  { id: "5 pt uit T1-kaarten", check: function (sp) { return sp.verzameld.filter(function (id) { const k = kaart(id); return k && k.tier === 1; }).reduce(function (s, id) { return s + kaart(id).punten; }, 0) >= 5; } },
+];
+const PERS_DOELEN = process.env.SIM_DOELEN === "easy" ? PERS_DOELEN_EASY : PERS_DOELEN_STD;
 
 function makeSpeler(naam, niveau, hunter) {
   const zwak = gradeRank[niveau] <= gradeRank["5B"];
@@ -97,10 +111,10 @@ function makeSpeler(naam, niveau, hunter) {
     naam: naam, niveau: niveau, hunter: hunter, zwak: zwak,
     verzameld: [], perTier: {}, holds: {}, edelen: [],
     routesGeprobeerd: 0, routesGelukt: 0, mislukteKaarten: 0,
-    doelIndex: 0, extraKorting: 0, doelenBehaald: 0,
+    doelIndex: 0, extraKorting: (zwak ? START_KORTING : 0), doelenBehaald: 0, puntenBonus: 0,
     totaal: function () {
       const kp = this.verzameld.reduce(function (s, id) { const k = kaart(id); return s + (k ? k.punten : 0); }, 0);
-      return kp + tierBonus(this.perTier) + this.edelen.length * 30;
+      return kp + tierBonus(this.perTier) + this.edelen.length * 30 + this.puntenBonus;
     },
   };
 }
@@ -108,7 +122,7 @@ function makeSpeler(naam, niveau, hunter) {
 function kiesKaart(speler, edelenInSpel, pool, rnd) {
   const kand = pool.filter(function (k) {
     return TIERS.includes(k.tier) && tierUnlocked(k.tier, speler.perTier) &&
-      effRoutes(k, speler.perTier, 0).every(function (g) { return gradeRank[g] <= gradeRank[speler.niveau]; });
+      effRoutes(k, speler.perTier, 0).every(function (g) { return gradeRank[g] <= gradeRank[speler.niveau] + GRADE_OFFSET; });
   });
   if (!kand.length) return null;
   if (speler.hunter) {
@@ -148,9 +162,14 @@ function speelPotje(seed, verbose) {
         const doel = PERS_DOELEN[sp.doelIndex % PERS_DOELEN.length];
         if (doel.check(sp)) {
           sp.doelenBehaald++;
-          sp.extraKorting += 1;
           sp.doelIndex++;
-          log.push("beurt " + beurt + ": " + sp.naam + " PERSOONLIJK DOEL '" + doel.id + "' behaald → +1 route-korting op volgende kaart (nieuw doel: " + PERS_DOELEN[sp.doelIndex % PERS_DOELEN.length].id + ")");
+          if (DOEL_PUNTEN > 0) {
+            sp.puntenBonus += DOEL_PUNTEN;
+            log.push("beurt " + beurt + ": " + sp.naam + " PERSOONLIJK DOEL '" + doel.id + "' behaald → +" + DOEL_PUNTEN + " pt (nieuw doel: " + PERS_DOELEN[sp.doelIndex % PERS_DOELEN.length].id + ")");
+          } else {
+            sp.extraKorting += DOEL_BONUS;
+            log.push("beurt " + beurt + ": " + sp.naam + " PERSOONLIJK DOEL '" + doel.id + "' behaald → +" + DOEL_BONUS + " route-korting op volgende kaart (nieuw doel: " + PERS_DOELEN[sp.doelIndex % PERS_DOELEN.length].id + ")");
+          }
         }
       }
       const routesVol = Object.keys(k.routes).reduce(function (s, g) { return s + k.routes[g]; }, 0); // alle routes van de kaart
@@ -195,7 +214,7 @@ function speelPotje(seed, verbose) {
 const N = Number(process.argv[2] || 40);
 const VERBOSE = process.argv[3] === "verbose";
 console.log("=== Bouldor potje-sim: 150pt (T1-T3), 4 spelers: 2x 6A (Sterk) + 2x 5B (Zwak) ===");
-console.log("Mechanics: tier-eisen, route-kortingen [KORTING=" + (KORTING_AAN ? "aan" : "UIT") + "], PERSOONLIJKE DOELEN (zwakke klimmers, +1 route-korting per doel), edelen auto-claim (5 in spel), tier-bonussen. Per kaart 75% kans (1 op 4 mis). Sterk-1 en Zwak-2 zijn edel-hunters.\n");
+console.log("Mechanics: tier-eisen, route-kortingen [KORTING=" + (KORTING_AAN ? "aan" : "UIT") + "], PERSOONLIJKE DOELEN (zwak, bonus=" + DOEL_BONUS + "r" + (DOEL_PUNTEN > 0 ? " / +" + DOEL_PUNTEN + "pt" : "") + ", " + (process.env.SIM_DOELEN === "easy" ? "easy" : "std") + ", startKorting=" + START_KORTING + "), edelen auto-claim (5 in spel), tier-bonussen. Per kaart 75% kans. Sterk-1 en Zwak-2 zijn edel-hunters.\n");
 
 if (VERBOSE) {
   console.log("--- potje #1 verbose: beurt-voor-beurt ---");
