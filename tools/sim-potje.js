@@ -153,10 +153,12 @@ function speelPotje(seed, verbose) {
           log.push("beurt " + beurt + ": " + sp.naam + " PERSOONLIJK DOEL '" + doel.id + "' behaald → +1 route-korting op volgende kaart (nieuw doel: " + PERS_DOELEN[sp.doelIndex % PERS_DOELEN.length].id + ")");
         }
       }
-      const routesVol = effRoutes(k, sp.perTier, 0).length;
+      const routesVol = Object.keys(k.routes).reduce(function (s, g) { return s + k.routes[g]; }, 0); // alle routes van de kaart
       const routes = effRoutes(k, sp.perTier, sp.extraKorting);
       if (routes.length < routesVol) {
-        log.push("beurt " + beurt + ": " + sp.naam + " kaart " + k.id + ": " + routesVol + "→" + routes.length + " routes door korting" + (sp.extraKorting > 0 ? " (incl. persoonlijk doel)" : ""));
+        const ko = routesVol - routes.length;
+        const koRoute = routeKorting(k.tier, sp.perTier);
+        log.push("beurt " + beurt + ": " + sp.naam + " kaart " + k.id + ": " + routesVol + "→" + routes.length + " routes (korting -" + ko + (koRoute > 0 ? ": " + koRoute + "x route-korting" : "") + (sp.extraKorting > 0 ? " +1 persoonlijk doel" : "") + ")");
       }
       sp.extraKorting = 0;
       sp.routesGeprobeerd += routes.length;
