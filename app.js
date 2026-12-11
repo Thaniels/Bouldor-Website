@@ -26,6 +26,7 @@ const TEKST = {
     edelenInSpel: "Edelen in het spel",
     edelenHint: "Kies welke edelen op tafel liggen. Je kunt ze opeisen zodra je genoeg kaarten van de gevraagde holdkleuren hebt.",
     edelenNietInVersie: "Edelen doen niet mee in de 100-punten versie (alleen vanaf 150 punten).",
+    edeleAuto: "⬡ {naam} automatisch opgeëist! (+30)",
     startSpel: "Start spel",
     herstart: "Spel wissen en opnieuw beginnen",
     bevestigHerstart: "Alles wissen en opnieuw beginnen? Je voortgang gaat verloren.",
@@ -87,6 +88,7 @@ const TEKST = {
     edelenInSpel: "Nobles in play",
     edelenHint: "Choose which nobles are on the table. You can claim one once you own enough cards of the required hold colours.",
     edelenNietInVersie: "Nobles are not in play in the 100-point version (only from 150 points up).",
+    edeleAuto: "⬡ {name} claimed automatically! (+30)",
     startSpel: "Start game",
     herstart: "Erase game and start over",
     bevestigHerstart: "Erase everything and start over? Your progress will be lost.",
@@ -424,6 +426,7 @@ function logPoging(routeIndex, resultaat) {
     if (staat.huidig.pogingen.every(function (p) { return p.includes("top"); })) {
       staat.verzameld.push(id);
       staat.huidig = null;
+      autoOpeisenEdelen(); // edelen automatisch opeisen als eisen gehaald
       toast(t("verzameldToast"));
     }
   } else if (pogingen.length >= 3) {
@@ -451,6 +454,24 @@ function geefOp() {
 function legKaartNeer(id, reden) {
   staat.aflegstapel.push({ id: id, reden: reden, tijd: Date.now() });
   staat.huidig = null;
+}
+
+// Edelen worden AUTOMATISCH opgeëist zodra de eisen (holdkleuren) gehaald zijn —
+// zoals in Splendor een noble automatisch "bezoekt". Aanroepen na elke
+// verzameling-wijziging (kaart verzameld) en bij het laden van een opgeslagen spel.
+function autoOpeisenEdelen() {
+  if (!edelenToegestaan()) return 0;
+  let n = 0;
+  edelenInSpel().forEach(function (edeleId) {
+    const edele = EDELEN.find(function (e) { return e.id === edeleId; });
+    if (edele && !staat.edelenGehaald.includes(edeleId) && edelenEisenBehaald(edele)) {
+      staat.edelenGehaald.push(edeleId);
+      voegLogToe("⬡ " + edeleNaam(edele) + " (+30)");
+      toast(fillTekst(t("edeleAuto"), { naam: edeleNaam(edele) }));
+      n++;
+    }
+  });
+  return n;
 }
 
 function opeisenEdele(edeleId) {
@@ -680,7 +701,6 @@ function renderOverzicht() {
     const edele = EDELEN.find(function (e) { return e.id === edeleId; });
     if (!edele) return "";
     const gehaald = staat.edelenGehaald.includes(edeleId);
-    const kanOpeisen = !gehaald && edelenEisenBehaald(edele);
     const eisen = Object.keys(edele.eisen)
       .map(function (kleur) {
         const nodig = edele.eisen[kleur];
@@ -699,9 +719,7 @@ function renderOverzicht() {
       '<div class="kaart-kop"><span class="vet">⭐ ' + edeleNaam(edele) + "</span>" +
       (gehaald
         ? '<span class="badge">' + t("behaald") + "</span>"
-        : kanOpeisen
-          ? '<button class="knop-mini" onclick="opeisenEdele(\'' + edeleId + '\')">' + t("opeisen") + "</button>"
-          : '<span class="badge">+30</span>') +
+        : '<span class="badge">+30</span>') +
       "</div>" +
       '<div class="edelen-eisen" style="margin-top:8px">' + eisen + "</div>" +
       "</div>"
@@ -1104,4 +1122,6 @@ function printQrBlad() {
 /* ---------------- 9. START ---------------- */
 
 laadStaat();
+autoOpeisenEdelen();
+slaOp();
 renderAlles();

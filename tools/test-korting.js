@@ -152,5 +152,22 @@ check("150pt: edelePunten() = 30", run("edelePunten()") === 30);
 run(`zetDoel(100)`);
 check("zetDoel(100) wist edelen + edelenGehaald", run("staat.edelen.length === 0 && staat.edelenGehaald.length === 0") === true);
 
+console.log("== 8. Edelen automatisch opeisen (zoals Splendor) ==");
+zetSpel([1, 2, 3], []);
+run(`staat.puntendoel = 150; staat.edelen = ["E1"]; staat.edelenGehaald = [];
+      const n = {};
+      staat.verzameld = KAARTEN.filter(function (k) {
+        n[k.kleur] = (n[k.kleur] || 0) + 1;
+        return (k.kleur === "Yellow" && n[k.kleur] <= 3) || (k.kleur === "Red" && n[k.kleur] <= 3) || (k.kleur === "Green" && n[k.kleur] <= 3);
+      }).map(function (k) { return k.id; });`);
+check("E1-eisen behaald (3x Yellow, 3x Red, 3x Green)", run("edelenEisenBehaald(EDELEN.find(function (e) { return e.id === 'E1'; }))") === true);
+check("vóór autoOpeisen: nog niet opgeëist", run("staat.edelenGehaald.length") === 0);
+run("autoOpeisenEdelen()");
+check("E1 automatisch opgeëist", run("staat.edelenGehaald.includes('E1')") === true);
+check("edelePunten() = 30", run("edelePunten()") === 30);
+check("tweede aanroep doet niets (al opgeëist)", run("autoOpeisenEdelen()") === 0);
+run(`staat.puntendoel = 100;`);
+check("100pt: autoOpeisenEdelen() geblokkeerd (retourneert 0)", run("autoOpeisenEdelen()") === 0);
+
 console.log(mislukt === 0 ? "\nALLE TESTS GESLAAGD ✔" : "\n" + mislukt + " TEST(S) MISLUKT ✘");
 process.exit(mislukt === 0 ? 0 : 1);
