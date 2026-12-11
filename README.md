@@ -78,3 +78,6 @@ De site staat dan tussen je apps en opent op volledig scherm.
 - Instelbaar per versie via het puntendoel: 100→T1-2, 150→T1-3, 200→T1-4, 300→T2-5 (bij 300 valt **Tier 1 automatisch af**).
 - Een tier is pas te kiezen/scanbaar als aan `TIER_EISEN` in `data.js` is voldaan: T2 = 3×T1, T3 = 5×T1+3×T2, T4 = 5×T2+2×T3, T5 = 3×T3+2×T4.
 - Geblokkeerde tiers tonen 🔒 in de Kaarten-tab en geven een toast met de eis bij scannen/kiezen.
+
+## Balance-simulatie
+- `node tools/balance-sim.js` — per puntendoel (100/150/200/300) x klimniveau x strategie (punten vs ontgrendel): hoeveel kaarten tot het doel, tier-verdeling, maxmogelijk. Handig na elke wijziging in `data.js`.
