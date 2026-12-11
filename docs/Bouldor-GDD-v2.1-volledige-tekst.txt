@@ -1,0 +1,533 @@
+Game Title: Bouldor
+Overview
+Genre: Applied Game / Strategic Resource Management
+Theme: Bouldering, Climbing Progression
+Platform: Tabletop Card Game / Digital Simulation (optional adaptation)
+Target Audience: Bouldering enthusiasts, climbers, and strategy game players (ages 10+)
+The game aims to simulate the progression and skill-building experience of bouldering, using a card-based mechanic inspired by Splendor. Players attempt to climb different colored routes, each representing various difficulty levels. Completing routes grants players boulder cards, which in turn provide discounts and bonuses that make future routes easier to attempt.
+Core Objective
+Players compete to climb a set number of routes, gaining points and skill advantages from the boulder cards they collect. The game ends when a player reaches a specific number of points (e.g., 150 - 200 points), with the highest scorer winning. Players must balance skill-building, resource management, and strategic card acquisition to out-climb their opponents.
+Components
+1. Boulder Cards (represent different colored routes):
+   * Colors: Yellow (easy), Blue (Medium) Red (Hard), Black (Very hard), Mint (Expert, if choses to be played with this colour, we remove the Yellow cards) plus optional special cards for unique challenges.
+   * Card each have a color different from the routes needed to earn the card, cards can then be used to save up for noble climber cards (check the noble climbing card rule for further detail).
+2. Player Board: (App/website)
+   * Collected boulder cards.
+   * Shows the current discounts or bonuses for each player based on their collected cards.
+Setup
+1. Shuffle the four stacks of different difficulty boulder cards and place them in their separate draw piles.
+2. Place three boulder cards of each color (yellow, blue, red, black or mint) face-up in a central area, creating a “climbing wall” for players to choose from.
+3. Randomly determine the starting player.
+Gameplay Flow
+Turn Structure
+
+
+Each turn lasts 5 minutes
+On a player's turn, they can:
+1. Attempt a Climb:
+   * Choose a face-up boulder card to climb.
+   * Climb the routes needed to collect the boulder card (Each route has three tries)
+   * Collect the card (if successful)
+   * All unfinished cards are discarded by the end of the round. 
+2. Rest, Recover and Reserve:
+   * If a player sees a card that they really want to climb, they may spend a turn to reserve a boulder card they want to climb later in the game. These cards are set aside and replaced with a card from that tier.
+   * Players may choose to skip their turn to gain a bonus tokens (representing recovery). These tokens can count toward completing a route on a card (capped at blue routes and only usable on red and black cards(these only become available when the 3rd tier enters the game))
+   * While the player waits until the other players are attempting their boulders, each player is allowed to already plan routes they intend to climb in their next turn.
+Note that if all players have finished their cards, they can return to the board pick a new card, log their progress on the website/app and start a new round after each picking a new card.
+
+
+
+
+Additional cards 
+1. Noble Climber Cards:
+   * Similar to the “noble” cards in Splendor, these cards are earned by achieving specific combinations of boulder cards (e.g., 4 green and 4 pink). They grant extra points or bonuses for the endgame.
+   * These cards have a high point value and are in the point range of 
+
+1. Tier Structure and Point Ranges:
+   * Each tier corresponds to the point value of the boulder cards, based on the difficulty of the routes required to earn them. Here’s a potential breakdown:
+The deck currently exist out of 54 cards, 6 sets of 9 card (9 colours) each time a new set is added, add 3 yellow, 3 Blue, 2 red and 1 Black tier card to the set. (for each set added, alternate between adding 1 black card and 2 red cards and vice versa)
+      * Tier 1 Yellow: 0-10 points (3 - 4)
+      * 36 cards
+      * Tier 2 Blue: 10-20 points ( 3 - 5b)
+      * 27 cards
+      * Tier 3 Red: 20-30 points (5a - 6a)
+      * 18 cards
+      * Tier 4 Black: 30-40 points (5b - 6c)
+      * 18 cards
+      * Tier 5 Mint 40-50 points ( 6c - 7b)
+      * 18 cards
+      * This tier system allows players to aim for higher points as they progress, with the higher-tier cards being more valuable but also requiring more prerequisites.
+2. Card Acquisition Costs:
+      * To earn a card of each tier, players need to complete certain routes. The point value of each card reflects the challenge involved. Here’s a suggested breakdown for how routes translate into cards:
+      * Tier 1 Yellow Cards (0-10 points):
+      * Requires a 3 boulder, and a 4, boulder to earn a Yellow card (worth 0 points).
+      * Requires 2, 4 Boulders to earn a Yellow card (worth 10 points).
+      * Required 2, 3 boulders and a 4 boulder, to earn a Yellow Card (worth 10 points)
+      * Tier 2 Blue Cards (10-20 points):
+      * Requires a 3 boulder, 2, 4 boulders and a 5a boulder route for a Blue card (worth 10 points).
+      * Requires a 3 boulder, 1 Pink route and 1 Blue route for a Blue card (worth 10 points).
+      * Requires 1 Yellow,  2 Orange routes and 1 Blue route for a Blue card (worth 20 points)
+      * Tier 3 Red Cards (20-30 points):
+      * Requires 1 Orange, 2 Blue, and 1 Red route for a Red card (worth 20 points).
+      * Requires 1 Orange, 1 Purple route and a 2 Red route for a Red card (worth 30 points).
+      * Tier 4 Green Cards (30-40 points):
+      * Requires 2 Red, 2 Blue, and 1 Green route for a Green card (worth 30 points).
+      * Requires 2 Purple 3 Red and 1 White route for a Green card (worth 40 points).
+      * Requires 3 Green and 2 White routes for a Green card (worth 30 points).
+Tier Progression Requirements:
+      * Tier 2: To access any Tier 2 card (10-20 points), a player must have collected at least 3 Tier 1 cards.
+      * Tier 3: To access any Tier 3 card (20-30 points), a player must have collected at least 5 Tier 1 cards and 3 Tier 2 cards.
+      * Tier 4: To access any Tier 4 card (30-40 points), a player must have collected at least 5 Tier 2 cards and 4 Tier 3 cards.
+
+
+3. Card elements
+      * Front
+      * Hold color (Noble mechanic)
+      * Card value
+      * Card Acquisition Costs
+      * Back
+      * Tier color
+      * Tier requirements
+4. Balancing the Point Total for Game End:
+      * Since the point values are higher in this game compared to Splendor, you might need to adjust the total number of points required to trigger the endgame. Here’s how to balance that:
+      * Suggested Point Target: 150 to 200 points.
+      * This higher target keeps the game competitive and encourages players to collect a mix of lower-tier and higher-tier cards.
+      * Players will need to balance gathering a large quantity of lower-tier cards with aiming for the high-value cards that push them toward victory.
+      * The game will still have a “ramp-up” effect as players collect cards that provide strategic advantages (even without discounts), making it easier for them to earn those higher-point cards later.
+5.  Integrating Noble Climber Cards:
+      * Noble Climber Cards should act as endgame bonuses, similar to Splendor, but with a thematic twist that fits bouldering. They could be earned by meeting specific combinations of collected cards.
+      * Example requirements for Noble Climber Cards:
+Noble Climber: The Strategist
+      * Requirement: 4 Green holds, 4 Yellow holds
+      * Points: 30
+Noble Climber: The Adventurer
+      * Requirement: 2 White holds, 2 Pink holds, 2 Blue holds, 2 Orange holds
+      * Points: 30
+Noble Climber: The Visionary
+      * Requirement: 3 Purple holds, 3 Pink holds, 3 Black holds
+      * Points: 30
+Noble Climber: The Technician
+      * Requirement: 5 Blue holds, 4 Orange holds
+      * Points: 30
+Noble Climber: The Tactician
+      * Requirement: 4 Pink holds, 4 Yellow holds
+      * Points: 30
+Noble Climber: The Master
+      * Requirement: 2 White holds, 2 Green holds, 4 Red holds
+      * Points: 30
+Noble Climber: The Pioneer
+      * Requirement: 3 Yellow holds, 3 Blue holds, 2 Purple holds
+      * Points: 30
+Noble Climber: The Trailblazer
+      * Requirement: 2 Pink holds, 3 Black holds, 3 Orange holds
+      * Points: 30
+Noble Climber: The Innovator
+      * Requirement: 3 White holds, 2 Green holds, 3 Purple holds
+      * Points: 30
+      * These cards act as a reward for players who maintain a balanced collection across different colors, offering a substantial boost toward the final score.
+6. Low-Tier Bonuses
+These rules apply to all players and reward collecting large amounts of cards from a specific tier or focusing on cards of a specific color.
+      * Points for Tier Card Collection:
+      * Players earn points for collecting a set number of cards from a specific tier.
+        Tier 1:
+         * 3 cards = + 5 points.
+         * 6 cards = + 10 points.
+         * Higher tiers can follow similar thresholds but scale points proportionally.
+Tier 2:
+         * 4 cards = +10 points.
+         * 8 cards = +15 points.
+Tier 3:
+         * 5 cards = +15 points.
+         * 10 cards = +20 points.
+Tier 4:
+         * 5 cards = +20 points.
+         * 10 cards =+ 25 points.
+
+
+         * Route discounts (korting) — per tier, NOT per hold colour:
+           * For each card you choose to climb, you get route discounts based on how many cards of that SAME tier you have already collected. The divisor is the tier's position in the game, counted from the lowest tier in play (1-based):
+             - 100-point game (Tier 1 + Tier 2): Tier 1 = 1 card per discount, Tier 2 = 2 cards per discount.
+             - 150-point game (Tier 1-3): 1 / 2 / 3 cards per discount.
+             - 200-point game (Tier 1-4): 1 / 2 / 3 / 4 cards per discount.
+             - 300-point game (Tier 2-5, Tier 1 is removed from the game): Tier 2 = 1, Tier 3 = 2, Tier 4 = 3, Tier 5 = 4 cards per discount.
+           * A discount removes the lowest-grade route(s) of the chosen card — those routes do NOT need to be climbed.
+           * Discounts stack (e.g. 3 collected Tier 1 cards = 3 routes off a Tier 1 card) and are capped at the card's total number of routes.
+           * Discounts are exclusive to their own tier: collected Tier 1 cards give NO discount on Tier 2 cards.
+           * If a tier is not in play (e.g. Tier 1 in the 300-point game), the progression requirement that references it is waived — Tier 2 is immediately available.
+________________
+
+
+2. Personal Goals
+These rules are exclusive to players with a project level of 5B or lower to balance gameplay and support less-skilled players.
+Eligibility:
+            * Only players with a project level of 5B or lower can set personal goals.
+Goal Examples:
+Players can choose a goal from the following list or create one aligned with their skill level:
+            1. Collect 5 Tier 1 cards.
+            2. Acquire 1 card from Tier 2.
+            3. Collect 3 cards with a blue hold (or another specific hold color).
+            4. Complete 3 cards of any tier.
+            5. Earn 5 points by collecting low-tier cards.
+Reward:
+            * Upon achieving their personal goal, the player receives:
+            * A one-time discount on their next card.
+            * The ability to set a new personal goal for another potential reward.
+Tracking Goals:
+            * Players announce their chosen goal at the start of the game or after completing a previous goal.
+            * A goal tracker can be used (e.g., a small card or marker) to remind everyone of the player’s current goal.
+
+
+
+
+Game End.
+
+This can vary based on the game type.
+
+Game endings can vary between collecting 100 to 200 points, based on the experience of the group playing the game.
+
+The better and higher the level within the group is the higher the points can go.
+
+This is also based on the tiers that will be available to the players. 
+
+If the group can climb up to 5C then only tier 1 and 2 are available and the game goes up to 100 points
+
+If the group can climb routes up to 6B the game get added a tier and the points required to win the game goes up to 150 points
+
+If the group can climb routes up to 7B the final tier gets added and the points go up to 200 points to win the game. 
+
+
+The game ends when a player has collected the amount of points fitting for the level of the group through the collection of boulder cards and noble cards.
+
+
+The final round.
+Once a place has managed to collect the amount of points necessary to win the game, from that point onward every other player has 2 more tries in total to earn the boulder card they are working on at that time. If they have just completed a card they can still pick from the face up cards on the board and try to earn any of the cards available in those 2 tries but once the tries have been used by all players the game ends and all points are tallied in order to see who has the highest total points
+Event cards
+For training purposes or an additional twist to the game, for each set of 9 cards an event card can be added to the stack, it’s up to the players how many cards get added to the total deck.
+If there isn’t an exact multiplication of 9 in the total amount of cards, round up to know how many event card you can add as a maximum number to the deck (Deck here is to describe all the cards in play for that particular game and tiers in use)
+
+Each event card will be put in between the different tiers in play at random locations in the deck 
+
+Once an event card is flipped open from the draw stack, the event applies to at least one route of each card that is attempted this round.
+
+Event cards can be a number of things. Routes need to be on specific wall types (overhang, sheet, ect) these will be used regardless. Then there is also holding or moving specific event cards. 
+
+Before the game starts, a selection of event cards is made to then be added to the decks.
+Gebruiksaanwijzing - Bouldor
+Speloverzicht Bouldor is een strategisch kaartspel waarin spelers de progressie van boulderen simuleren. Spelers beklimmen routes, verzamelen boulderkaarten en gebruiken deze om edele klimmerkaarten te bemachtigen en de overwinning te behalen.
+Doel van het spel Spelers verdienen punten door boulderkaarten te verzamelen en te investeren in edele klimmerkaarten. De speler die als eerste de vooraf bepaalde puntendrempel bereikt (100, 150 of 200 punten), wint het spel.
+________________
+
+
+Spelvoorbereiding
+            1. Schud de vier stapels boulderkaarten (geel, blauw, rood, zwart) en leg ze in aparte trekstapels.
+            2. Leg drie kaarten van elke kleur open op tafel om een "klimmuur" te vormen.
+            3. Bepaal willekeurig een startspeler.
+________________
+
+
+Spelverloop Elke ronde duurt 5 minuten. Spelers mogen per beurt een van de volgende acties uitvoeren:
+
+1. Klimpoging
+                  * Kies een openliggende boulderkaart.
+                  * Probeer de routes te voltooien (3 pogingen per route).
+                  * Bij succes voeg je de kaart toe aan je verzameling.
+                  * Je mag meerdere kaarten pakken, maar afhankelijk van de puntendrempel:
+                  * 100 punten: max. 2 kaarten per ronde.
+                  * 150 punten: max. 3 kaarten per ronde.
+                  * 200 punten: max. 4 kaarten per ronde.
+                  * Niet-afgemaakte kaarten worden na de ronde verwijderd.
+2. Rust en herstel
+                  * Sla een beurt over om een bonustoken te verdienen.
+                  * Bonustokens kunnen helpen bij moeilijke routes (alleen bij rode en zwarte kaarten, beschikbaar vanaf Tier 3).
+3. Kaart reserveren
+                  * Kies een boulderkaart en bewaar deze voor een latere beurt.
+                  * De gereserveerde kaart wordt vervangen door een nieuwe kaart uit dezelfde stapel.
+________________
+
+
+
+Boulderkaarten en edele klimmerkaarten
+            * Boulderkaarten vertegenwoordigen routes in verschillende moeilijkheidsniveaus:
+            * Geel (Tier 1): 0-10 punten.
+            * Blauw (Tier 2): 10-20 punten.
+            * Rood (Tier 3): 20-30 punten.
+            * Zwart (Tier 4): 30-40 punten.
+            * Edele klimmerkaarten worden verkregen door specifieke combinaties van boulderkaarten te verzamelen. Ze leveren extra punten op voor de eindscore.
+________________
+
+
+Punten en Voordelen
+            * Route-kortingen (korting) — per tier, NIET per holdkleur:
+              * Voor elke kaart die je kiest om te klimmen, krijg je route-kortingen op basis van hoeveel kaarten van dieZELFDE tier je al hebt verzameld. De deler is de positie van de tier in het spel, geteld vanaf de laagste tier in het spel (1-based):
+                - 100-punten spel (Tier 1 + Tier 2): Tier 1 = 1 kaart per korting, Tier 2 = 2 kaarten per korting.
+                - 150-punten spel (Tier 1-3): 1 / 2 / 3 kaarten per korting.
+                - 200-punten spel (Tier 1-4): 1 / 2 / 3 / 4 kaarten per korting.
+                - 300-punten spel (Tier 2-5, Tier 1 valt uit het spel): Tier 2 = 1, Tier 3 = 2, Tier 4 = 3, Tier 5 = 4 kaarten per korting.
+              * Een korting schrapt de route(s) met de laagste moeilijkheidsgraad van de gekozen kaart — die hoef je NIET te klimmen.
+              * Kortingen stapelen (bijv. 3 verzamelde Tier 1-kaarten = 3 routes eraf bij een Tier 1-kaart) en zijn begrensd op het aantal routes van de kaart.
+              * Kortingen zijn exclusief voor de eigen tier: verzamelde Tier 1-kaarten geven GEEN korting op Tier 2-kaarten.
+              * Als een tier niet in het spel zit (bijv. Tier 1 in het 300-punten spel), vervalt de toegangseis die daarnaar verwijst — Tier 2 is dan meteen beschikbaar.
+            * Persoonlijke doelen: Spelers met een niveau 5B of lager kunnen persoonlijke doelen instellen om bonussen te verdienen.
+            * Voorbeelden: Verzamel 5 Tier 1 kaarten, verkrijg 1 Tier 2 kaart, verzamel 3 kaarten met een specifieke holdkleur.
+            * Beloning: Een eenmalige korting op de volgende kaart.
+________________
+
+
+Einde van het spel
+            * Het spel eindigt zodra een speler de puntendrempel van 100, 150 of 200 punten heeft bereikt.
+            * Alle andere spelers krijgen 2 extra beurten om hun lopende klimroutes af te maken.
+            * Na deze beurten worden de punten geteld en wint de speler met de hoogste score.
+________________
+
+
+Tactische tips
+            * Plan vooruit: Kies kaarten die strategisch voordelig zijn.
+            * Balans tussen snelheid en zekerheid: Ga je voor snelle, makkelijke routes of spaar je voor hogere beloningen?
+            * Gebruik bonustokens slim: Deze kunnen helpen bij moeilijke routes.
+            * Denk aan edele klimmerkaarten: Verzamel kaarten die je toegang geven tot krachtige bonussen.
+Veel speelplezier met Bouldor! 🎉
+
+Game Title: Bouldor
+Overview
+Genre: Applied Game / Strategic Resource Management
+Theme: Bouldering, Climbing Progression
+Platform: Tabletop Card Game / Digital Simulation (optional adaptation)
+Target Audience: Bouldering enthusiasts, climbers, and strategy game players (ages 10+)
+The game aims to simulate the progression and skill-building experience of bouldering, using a card-based mechanic inspired by Splendor. Players attempt to climb routes of different difficulty levels, each identified by its difficulty value (grade) rather than a colour. Completing routes grants players boulder cards, which in turn provide discounts and bonuses that make future routes easier to attempt.
+Core Objective
+Players compete to climb a set number of routes, gaining points and skill advantages from the boulder cards they collect. The game ends when a player reaches a specific number of points (e.g., 150 - 200 points), with the highest scorer winning. Players must balance skill-building, resource management, and strategic card acquisition to out-climb their opponents.
+Components
+            1. Boulder Cards (represent routes of different difficulty grades):
+            * Tiers: Tier 1 (easy — routes graded 3–4), Tier 2 (medium — routes graded 3–5B), Tier 3 (hard — routes graded 5A–6A), Tier 4 (very hard — routes graded 5B–6C), Tier 5 (expert — routes graded 6C–7B; if chosen to be played with this tier, the Tier 1 cards are removed) plus optional special cards for unique challenges.
+            * Cards each have a hold colour different from the routes needed to earn the card; cards can then be used to save up for noble climber cards (check the noble climbing card rule for further detail).
+            2. Player Board: (App/website)
+            * Collected boulder cards.
+            * Shows the current discounts or bonuses for each player based on their collected cards.
+Route difficulty scale: routes are always referred to by their difficulty value (boulder grade), never by colour: 3, 4, 5A, 5B, 5C, 6A, 6B, 6C, 7A, 7B.
+Setup
+            1. Shuffle the four stacks of different difficulty boulder cards and place them in their separate draw piles.
+            2. Place three boulder cards of each tier face-up in a central area, creating a "climbing wall" for players to choose from.
+            3. Randomly determine the starting player.
+Gameplay Flow
+Turn Structure
+Each turn lasts 5 minutes
+On a player's turn, they can:
+            1. Attempt a Climb:
+            * Choose a face-up boulder card to climb.
+            * Climb the routes needed to collect the boulder card (Each route has three tries)
+            * Collect the card (if successful)
+            * All unfinished cards are discarded by the end of the round.
+            2. Rest, Recover and Reserve:
+            * If a player sees a card that they really want to climb, they may spend a turn to reserve a boulder card they want to climb later in the game. These cards are set aside and replaced with a card from that tier.
+            * Players may choose to skip their turn to gain a bonus tokens (representing recovery). These tokens can count toward completing a route on a card (capped at routes graded 5B and only usable on Tier 3 and Tier 4 cards (these only become available when the 3rd tier enters the game))
+            * While the player waits until the other players are attempting their boulders, each player is allowed to already plan routes they intend to climb in their next turn.
+Note that if all players have finished their cards, they can return to the board pick a new card, log their progress on the website/app and start a new round after each picking a new card.
+Additional cards
+            1. Noble Climber Cards:
+            * Similar to the “noble” cards in Splendor, these cards are earned by achieving specific combinations of boulder cards (e.g., 4 green and 4 pink). They grant extra points or bonuses for the endgame.
+○ These cards have a high point value and are in the point range of 30 points
+1. Tier Structure and Point Ranges:
+            * Each tier corresponds to the point value of the boulder cards, based on the difficulty of the routes required to earn them. Here's a potential breakdown:
+The deck currently exist out of 54 cards, 6 sets of 9 card (9 colours) each time a new set is added, add 3 Tier 1, 3 Tier 2, 2 Tier 3 and 1 Tier 4 card to the set. (for each set added, alternate between adding 1 Tier 4 card and 2 Tier 3 cards and vice versa)
+○ Tier 1: 0-10 points (routes graded 3 - 4)
+□ 36 cards
+○ Tier 2: 10-20 points (routes graded 3 - 5B)
+□ 27 cards
+○ Tier 3: 20-30 points (routes graded 5A - 6A)
+□ 18 cards
+○ Tier 4: 30-40 points (routes graded 5C - 6C)
+□ 18 cards
+○ Tier 5: 40-50 points (routes graded 6C - 7B)
+□ 18 cards
+            * This tier system allows players to aim for higher points as they progress, with the higher-tier cards being more valuable but also requiring more prerequisites.
+2. Card Acquisition Costs:
+               * To earn a card of each tier, players need to complete certain routes. The point value of each card reflects the challenge involved. Here's a suggested breakdown for how routes translate into cards:
+○ Tier 1 Cards (0-10 points):
+□ Requires a grade 3 boulder and a grade 4 boulder to earn a Tier 1 card (worth 0 points).
+□ Requires 2 grade 4 boulders to earn a Tier 1 card (worth 10 points).
+□ Required 2 grade 3 boulders and a grade 4 boulder to earn a Tier 1 card (worth 10 points)
+○ Tier 2 Cards (10-20 points):
+□ Requires a grade 3 boulder, 2 grade 4 boulders and a grade 5A boulder route for a Tier 2 card (worth 10 points).
+□ Requires a grade 3 boulder, 1 grade 4 route and 1 grade 5B route for a Tier 2 card (worth 10 points).
+□ Requires 1 grade 3, 2 grade 5A routes and 1 grade 5B route for a Tier 2 card (worth 20 points)
+○ Tier 3 Cards (20-30 points):
+□ Requires 1 grade 5A, 2 grade 5B and 1 grade 6A route for a Tier 3 card (worth 20 points).
+□ Requires 1 grade 5A, 1 grade 5C route and 2 grade 6A routes for a Tier 3 card (worth 30 points).
+○ Tier 4 Cards (30-40 points):
+□ Requires 2 grade 6A, 2 grade 5B, and 1 grade 6B route for a Tier 4 card (worth 30 points).
+□ Requires 2 grade 5C, 3 grade 6A and 1 grade 6C routes for a Tier 4 card (worth 40 points).
+□ Requires 3 grade 6B and 2 grade 6C routes for a Tier 4 card (worth 30 points).
+○ Tier 5 Cards (40-50 points):
+□ Requires 2 grade 6C, 1 grade 7a, and 1 grade 7B route for a Tier 5 card (worth 50 points).
+□ Requires 1 grade 6C, 1 grade 7A routes for a Tier 5 card (worth 40 points).
+□ Requires 3 grade 6C and 1 grade 7A routes for a Tier 5 card (worth 50 points).
+
+
+Tier Progression Requirements:
+                  * ● Tier 2: To access any Tier 2 card (10-20 points), a player must have collected at least 3 Tier 1 cards.
+                  * ● Tier 3: To access any Tier 3 card (20-30 points), a player must have collected at least 5 Tier 1 cards and 3 Tier 2 cards.
+                  * ● Tier 4: To access any Tier 4 card (30-40 points), a player must have collected at least 5 Tier 2 cards and 4 Tier 3 cards.
+                  * ● Tier 5: To access any Tier 5 card (40-50 points), a player must have collected at least 5 Tier 3 cards and 4 Tier 4 cards.
+                  * 3. Card elements
+                  * ● Front
+                  * ○ Hold color (Noble mechanic)
+                  * ○ Card value
+                  * ○ Card Acquisition Costs
+                  * ● Back
+                  * ○ Tier number
+                  * ○ Tier requirements
+4. Balancing the Point Total for Game End:
+                  * ● Since the point values are higher in this game compared to Splendor, you might need to adjust the total number of points required to trigger the endgame. Here's how to balance that:
+                  * ○ Suggested Point Target: 150 to 300 points.
+                  * □ This higher target keeps the game competitive and encourages players to collect a mix of lower-tier and higher-tier cards.
+                  * □ Players will need to balance gathering a large quantity of lower-tier cards with aiming for the high-value cards that push them toward victory.
+                  * □ The game will still have a "ramp-up" effect as players collect cards that provide strategic advantages (even without discounts), making it easier for them to earn those higher-point cards later.
+5. Integrating Noble Climber Cards:
+                  * Noble Climber Cards should act as endgame bonuses, similar to Splendor, but with a thematic twist that fits bouldering. They could be earned by meeting specific combinations of collected cards.
+                  * Example requirements for Noble Climber Cards:
+Noble Climber: The Strategist
+                  * Requirement: 4 Green holds, 4 Yellow holds
+                  * Points: 30
+Noble Climber: The Adventurer
+                  * Requirement: 2 White holds, 2 Pink holds, 2 Blue holds, 2 Orange holds
+                  * Points: 30
+Noble Climber: The Visionary
+                  * Requirement: 3 Purple holds, 3 Pink holds, 3 Black holds
+                  * Points: 30
+Noble Climber: The Technician
+                  * Requirement: 5 Blue holds, 4 Orange holds
+                  * Points: 30
+Noble Climber: The Tactician
+                  * Requirement: 4 Pink holds, 4 Yellow holds
+                  * Points: 30
+Noble Climber: The Master
+                  * Requirement: 2 White holds, 2 Green holds, 4 Red holds
+                  * Points: 30
+Noble Climber: The Pioneer
+                  * Requirement: 3 Yellow holds, 3 Blue holds, 2 Purple holds
+                  * Points: 30
+Noble Climber: The Trailblazer
+                  * Requirement: 2 Pink holds, 3 Black holds, 3 Orange holds
+                  * Points: 30
+Noble Climber: The Innovator
+                  * Requirement: 3 White holds, 2 Green holds, 3 Purple holds
+                  * Points: 30
+                  * These cards act as a reward for players who maintain a balanced collection across different hold colours, offering a substantial boost toward the final score.
+6. Low-Tier Bonuses
+These rules apply to all players and reward collecting large amounts of cards from a specific tier or focusing on cards of a specific hold colour.
+                  * Points for Tier Card Collection:
+                  * Players earn points for collecting a set number of cards from a specific tier.
+                  * Tier 1:
+                  * 3 cards = + 5 points.
+                  * 6 cards = + 10 points.
+                  * Higher tiers can follow similar thresholds but scale points proportionally.
+Tier 2:
+                  * 4 cards = +10 points.
+                  * 8 cards = +15 points.
+Tier 3:
+                  * 5 cards = +15 points.
+                  * 10 cards = +20 points.
+Tier 4:
+                  * 5 cards = +20 points.
+                  * 10 cards = + 25 points.
+                  * Route discounts (korting) — per tier, NOT per hold colour:
+                    * For each card you choose to climb, you get route discounts based on how many cards of that SAME tier you have already collected. The divisor is the tier's position in the game, counted from the lowest tier in play (1-based):
+                      - 100-point game (Tier 1 + Tier 2): Tier 1 = 1 card per discount, Tier 2 = 2 cards per discount.
+                      - 150-point game (Tier 1-3): 1 / 2 / 3 cards per discount.
+                      - 200-point game (Tier 1-4): 1 / 2 / 3 / 4 cards per discount.
+                      - 300-point game (Tier 2-5, Tier 1 is removed from the game): Tier 2 = 1, Tier 3 = 2, Tier 4 = 3, Tier 5 = 4 cards per discount.
+                    * A discount removes the lowest-grade route(s) of the chosen card — those routes do NOT need to be climbed.
+                    * Discounts stack (e.g. 3 collected Tier 1 cards = 3 routes off a Tier 1 card) and are capped at the card's total number of routes.
+                    * Discounts are exclusive to their own tier: collected Tier 1 cards give NO discount on Tier 2 cards.
+                    * If a tier is not in play (e.g. Tier 1 in the 300-point game), the progression requirement that references it is waived — Tier 2 is immediately available.
+2. Personal Goals
+These rules are exclusive to players with a project level of 5B or lower to balance gameplay and support less-skilled players.
+Eligibility:
+                  * Only players with a project level of 5B or lower can set personal goals.
+Goal Examples:
+Players can choose a goal from the following list or create one aligned with their skill level:
+                  1. Collect 5 Tier 1 cards.
+                  2. Acquire 1 card from Tier 2.
+                  3. Collect 3 cards with a blue hold (or another specific hold colour).
+                  4. Complete 3 cards of any tier.
+                  5. Earn 5 points by collecting low-tier cards.
+Reward:
+                  * Upon achieving their personal goal, the player receives:
+                  * A one-time discount on their next card.
+                  * The ability to set a new personal goal for another potential reward.
+Tracking Goals:
+                  * Players announce their chosen goal at the start of the game or after completing a previous goal.
+                  * A goal tracker can be used (e.g., a small card or marker) to remind everyone of the player's current goal.
+Game End.
+This can vary based on the game type.
+Game endings can vary between collecting 100 to 250 points, based on the experience of the group playing the game.
+The better and higher the level within the group is the higher the points can go.
+This is also based on the tiers that will be available to the players.
+If the group can climb up to 5C then only tier 1 and 2 are available and the game goes up to 100 points
+If the group can climb routes up to 6A the game get added a tier and the points required to win the game goes up to 150 points
+If the group can climb routes up to 6C the final tier gets added and the points go up to 200 points to win the game.
+
+If the group can climb routes up to 7B the final tier gets added and the points go up to 300 points to win the game. 
+The game ends when a player has collected the amount of points fitting for the level of the group through the collection of boulder cards and noble cards.
+The final round.
+Once a place has managed to collect the amount of points necessary to win the game, from that point onward every other player has 2 more tries in total to earn the boulder card they are working on at that time. If they have just completed a card they can still pick from the face up cards on the board and try to earn any of the cards available in those 2 tries but once the tries have been used by all players the game ends and all points are tallied in order to see who has the highest total points
+Event cards
+For training purposes or an additional twist to the game, for each set of 9 cards an event card can be added to the stack, it's up to the players how many cards get added to the total deck. If there isn't an exact multiplication of 9 in the total amount of cards, round up to know how many event card you can add as a maximum number to the deck (Deck here is to describe all the cards in play for that particular game and tiers in use)
+Each event card will be put in between the different tiers in play at random locations in the deck
+Once an event card is flipped open from the draw stack, the event applies to at least one route of each card that is attempted this round.
+Event cards can be a number of things. Routes need to be on specific wall types (overhang, sheet, ect) these will be used regardless. Then there is also holding or moving specific event cards.
+Before the game starts, a selection of event cards is made to then be added to the decks.
+Gebruiksaanwijzing - Bouldor
+Speloverzicht Bouldor is een strategisch kaartspel waarin spelers de progressie van boulderen simuleren. Spelers beklimmen routes, verzamelen boulderkaarten en gebruiken deze om edele klimmerkaarten te bemachtigen en de overwinning te behalen.
+Doel van het spel Spelers verdienen punten door boulderkaarten te verzamelen en te investeren in edele klimmerkaarten. De speler die als eerste de vooraf bepaalde puntendrempel bereikt (100, 150 of 200 punten), wint het spel.
+Spelvoorbereiding
+                  1. Schud de vier stapels boulderkaarten (Tier 1 t/m 4) en leg ze in aparte trekstapels.
+                  2. Leg drie kaarten van elk tier open op tafel om een "klimmuur" te vormen.
+                  3. Bepaal willekeurig een startspeler.
+Spelverloop Elke ronde duurt 5 minuten. Spelers mogen per beurt een van de volgende acties uitvoeren:
+1. Klimpoging
+                  * Kies een openliggende boulderkaart.
+                  * Probeer de routes te voltooien (3 pogingen per route).
+                  * Bij succes voeg je de kaart toe aan je verzameling.
+                  * Je mag meerdere kaarten pakken, maar afhankelijk van de puntendrempel:
+                  * 100 punten: max. 2 kaarten per ronde.
+                  * 150 punten: max. 3 kaarten per ronde.
+                  * 200 punten: max. 4 kaarten per ronde.
+                  * Niet-afgemaakte kaarten worden na de ronde verwijderd.
+2. Rust en herstel
+                  * Sla een beurt over om een bonustoken te verdienen.
+                  * Bonustokens kunnen helpen bij moeilijke routes (alleen bij Tier 3- en Tier 4-kaarten, beschikbaar vanaf Tier 3).
+3. Kaart reserveren
+                  * Kies een boulderkaart en bewaar deze voor een latere beurt.
+                  * De gereserveerde kaart wordt vervangen door een nieuwe kaart uit dezelfde stapel.
+Boulderkaarten en edele klimmerkaarten
+                  * Boulderkaarten vertegenwoordigen routes in verschillende moeilijkheidsniveaus:
+                  * Tier 1 (routes 3-4): 0-10 punten.
+                  * Tier 2 (routes 3-5B): 10-20 punten.
+                  * Tier 3 (routes 5A-6A): 20-30 punten.
+                  * Tier 4 (routes 5C-6C): 30-40 punten.
+                  * Edele klimmerkaarten worden verkregen door specifieke combinaties van boulderkaarten te verzamelen. Ze leveren extra punten op voor de eindscore.
+Punten en Voordelen
+                  * Route-kortingen (korting) — per tier, NIET per holdkleur:
+                    * Voor elke kaart die je kiest om te klimmen, krijg je route-kortingen op basis van hoeveel kaarten van dieZELFDE tier je al hebt verzameld. De deler is de positie van de tier in het spel, geteld vanaf de laagste tier in het spel (1-based):
+                      - 100-punten spel (Tier 1 + Tier 2): Tier 1 = 1 kaart per korting, Tier 2 = 2 kaarten per korting.
+                      - 150-punten spel (Tier 1-3): 1 / 2 / 3 kaarten per korting.
+                      - 200-punten spel (Tier 1-4): 1 / 2 / 3 / 4 kaarten per korting.
+                      - 300-punten spel (Tier 2-5, Tier 1 valt uit het spel): Tier 2 = 1, Tier 3 = 2, Tier 4 = 3, Tier 5 = 4 kaarten per korting.
+                    * Een korting schrapt de route(s) met de laagste moeilijkheidsgraad van de gekozen kaart — die hoef je NIET te klimmen.
+                    * Kortingen stapelen (bijv. 3 verzamelde Tier 1-kaarten = 3 routes eraf bij een Tier 1-kaart) en zijn begrensd op het aantal routes van de kaart.
+                    * Kortingen zijn exclusief voor de eigen tier: verzamelde Tier 1-kaarten geven GEEN korting op Tier 2-kaarten.
+                    * Als een tier niet in het spel zit (bijv. Tier 1 in het 300-punten spel), vervalt de toegangseis die daarnaar verwijst — Tier 2 is dan meteen beschikbaar.
+                  * Persoonlijke doelen: Spelers met een niveau 5B of lager kunnen persoonlijke doelen instellen om bonussen te verdienen.
+                  * Voorbeelden: Verzamel 5 Tier 1 kaarten, verkrijg 1 Tier 2 kaart, verzamel 3 kaarten met een specifieke holdkleur.
+                  * Beloning: Een eenmalige korting op de volgende kaart.
+Einde van het spel
+                  * Het spel eindigt zodra een speler de puntendrempel van 100, 150 of 200 punten heeft bereikt.
+                  * Alle andere spelers krijgen 2 extra beurten om hun lopende klimroutes af te maken.
+                  * Na deze beurten worden de punten geteld en wint de speler met de hoogste score.
+Tactische tips
+                  * Plan vooruit: Kies kaarten die strategisch voordelig zijn.
+                  * Balans tussen snelheid en zekerheid: Ga je voor snelle, makkelijke routes of spaar je voor hogere beloningen?
+                  * Gebruik bonustokens slim: Deze kunnen helpen bij moeilijke routes.
+                  * Denk aan edele klimmerkaarten: Verzamel kaarten die je toegang geven tot krachtige bonussen.
+Veel speelplezier met Bouldor! 🎉
