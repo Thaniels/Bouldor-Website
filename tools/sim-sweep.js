@@ -1,59 +1,47 @@
 #!/usr/bin/env node
 // ============================================================
-//  tools/sim-sweep.js — sweep over catch-up varianten (150pt potjes)
+//  tools/sim-sweep.js — sweep over catch-up varianten
 //  ------------------------------------------------------------
-//  Draait tools/sim-potje.js N potjes per configuratie en print
-//  de winverhouding sterk(6A) vs zwak(5B) + efficiëntie, zodat je ziet
-//  vanaf welk punt persoonlijke doelen / korting het potje "eerlijk"
-//  (≈50/50) maken voor de zwakkere klimmers.
+//  Draait tools/sim-potje.js N potjes per configuratie en print de
+//  winverhouding sterk(6A) vs zwak(5B). Env per config: SIM_DOEL,
+//  KORTING=uit, SIM_SETBONUS=uit, SIM_DOELEN_UIT=1, SIM_DOEL_PUNTEN=x,
+//  SIM_MAXGRADE_OFFSET=1
 //
 //  Gebruik:  node tools/sim-sweep.js [NperConfig]
 // ============================================================
 const { execFileSync } = require("child_process");
 const path = require("path");
 
-const N = process.argv[2] || "40";
+const N = process.argv[2] || "60";
 const SIM = path.join(__dirname, "sim-potje.js");
 
 const configs = [
-  { naam: "base (doel +1r, std doelen)", env: {} },
-  { naam: "doel +2 routes", env: { SIM_DOEL_BONUS: "2" } },
-  { naam: "doel +3 routes", env: { SIM_DOEL_BONUS: "3" } },
-  { naam: "easy doelen, +1r", env: { SIM_DOELEN: "easy" } },
-  { naam: "easy doelen, +2r", env: { SIM_DOELEN: "easy", SIM_DOEL_BONUS: "2" } },
-  { naam: "doel = +5 pt (geen korting)", env: { SIM_DOEL_PUNTEN: "5" } },
-  { naam: "start met 2 gratis kortingen", env: { SIM_START_KORTING: "2" } },
-  { naam: "easy +2r + start 2", env: { SIM_DOELEN: "easy", SIM_DOEL_BONUS: "2", SIM_START_KORTING: "2" } },
-  { naam: "doel = +10 pt, easy", env: { SIM_DOEL_PUNTEN: "10", SIM_DOELEN: "easy" } },
-  { naam: "doel +5pt, easy, KORTING uit", env: { SIM_DOEL_PUNTEN: "5", SIM_DOELEN: "easy", KORTING: "uit" } },
-  { naam: "5B mag 1 grade hoger (5C)", env: { SIM_MAXGRADE_OFFSET: "1" } },
-  { naam: "5C-toegestaan + doel +5pt easy", env: { SIM_MAXGRADE_OFFSET: "1", SIM_DOEL_PUNTEN: "5", SIM_DOELEN: "easy" } },
-  { naam: "5C-toegestaan + easy +2r + start2", env: { SIM_MAXGRADE_OFFSET: "1", SIM_DOELEN: "easy", SIM_DOEL_BONUS: "2", SIM_START_KORTING: "2" } },
-  { naam: "korting UIT (referentie)", env: { KORTING: "uit" } },
+  { naam: "150pt base (2 doelen x+10, set5, korting)", env: {} },
+  { naam: "150pt zonder set-bonus 5=+10", env: { SIM_SETBONUS: "uit" } },
+  { naam: "150pt zonder persoonlijke doelen", env: { SIM_DOELEN_UIT: "1" } },
+  { naam: "150pt doelen +20 pt", env: { SIM_DOEL_PUNTEN: "20" } },
+  { naam: "150pt set5 uit + doelen uit (kale basis)", env: { SIM_SETBONUS: "uit", SIM_DOELEN_UIT: "1" } },
+  { naam: "150pt 5B mag 5C (offset 1)", env: { SIM_MAXGRADE_OFFSET: "1" } },
+  { naam: "150pt KORTING uit", env: { KORTING: "uit" } },
+  { naam: "200pt base (4 doelen x+10, T1-T4)", env: { SIM_DOEL: "200" } },
+  { naam: "200pt zonder doelen", env: { SIM_DOEL: "200", SIM_DOELEN_UIT: "1" } },
 ];
 
-console.log("config".padEnd(34) + " | win % sterk/zwak | beurten | pt/route sterk/zwak | doelen per zwak | totaal pt sterk/zwak");
+console.log("config".padEnd(44) + " | win% S/Z | beurten | pt/route S/Z | setbonus Z | doelen/zwak | edelen/hunter");
 for (const c of configs) {
   const out = execFileSync("node", [SIM, N], {
     env: Object.assign({}, process.env, c.env),
     encoding: "utf8",
   });
-  const grab = (re) => {
-    const m = out.match(re);
-    return m ? m[1] : "?";
-  };
-  const win = grab(/Winnaar sterk \(6A\): (\d+)x \| zwak \(5B\): (\d+)x  \((\d+)% vs (\d+)%\)/);
+  const grab1 = (re) => { const m = out.match(re); return m ? m[1] : "?"; };
   const winPct = out.match(/\((\d+)% vs (\d+)%\)/);
-  const beurten = grab(/Gem\. beurten per potje: ([\d.]+)/);
-  const ptr = grab(/pt per route: sterk ([\d.]+) \| zwak ([\d.]+)/);
-  const doelen = grab(/Persoonlijke doelen behaald per zwakke klimmer: ([\d.]+)/);
-  const tot = grab(/Totaal pt: sterk ([\d.]+) \| zwak ([\d.]+)/);
   console.log(
-    c.naam.padEnd(34) + " | " +
-    (winPct ? winPct[1] + "% / " + winPct[2] + "%" : "?").padEnd(15) + " | " +
-    String(beurten).padEnd(7) + " | " +
-    (ptr ? ptr.replace(" | ", "/") : "?").padEnd(18) + " | " +
-    String(doelen).padEnd(14) + " | " +
-    (tot ? tot.replace(" | ", "/") : "?")
+    c.naam.padEnd(44) + " | " +
+    (winPct ? (winPct[1] + "/" + winPct[2]).padEnd(8) : "?").padEnd(10) + " | " +
+    String(grab1(/Gem\. beurten per potje: ([\d.]+)/)).padEnd(7) + " | " +
+    (() => { const m = out.match(/pt per route: sterk ([\d.]+) \| zwak ([\d.]+)/); return m ? (m[1] + "/" + m[2]) : "?"; })().padEnd(12) + " | " +
+    (() => { const m = out.match(/Tier-bonus \(incl\. set 5=\+10\) totaal: sterk [\d.]+ \| zwak ([\d.]+)/); return m ? m[1] : "?"; })().padEnd(10) + " | " +
+    String(grab1(/Persoonlijke doelen behaald per zwakke klimmer: ([\d.]+)/)).padEnd(12) + " | " +
+    String(grab1(/Edelen: per edel-hunter ([\d.]+)/))
   );
 }

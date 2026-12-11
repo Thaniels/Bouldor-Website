@@ -34,3 +34,9 @@ afrekening; in de app is dat handmatig (knop "Opeisen (+30)").
 In de app zie je daarom overal de holdkleur: op de klimkaart, in de kiezer-lijsten,
 in de aflegstapel, en in het edelen-paneel met live voortgang per kleur
 (bijv. "3× Yellow (2)"), plus het holdkleuren-overzicht in het Overzicht-tab.
+
+## v2.1 update — limieten & set-bonus (sim-bevestigd)
+
+- **Persoonlijke doelen**: alleen voor klimmers ≤ 5B; max aantal te kiezen doelen per versie: **100pt → 1, 150pt → 2, 200pt → 4, 300pt → 6**. Elk doel = **+10 pt** (geen 5-pt doelen meer). Ladder stuurt naar een edele: 3x zelfde holdkleur → 3+3 van twee holdkleuren → 3 kaarten totaal → 5x T1 → 1x T2 → 8 kaarten totaal.
+- **Set-bonus (catch-up)**: set van **5 kaarten van één tier = +10 pt** (T1 en T2 toegevoegd in `BONUS_PER_TIER`, data.js).
+- Sim (150pt, 2×6A vs 2×5B, 75%/kaart): kale basis 77/23 sterk/zwak → met set-5 + 2 doelen à +10 = **64/36**; +20pt per doel of 5C-offset = 58/42. 200pt (4 doelen à +10): 70/30.

@@ -201,8 +201,8 @@ const KLEUR_HEX = {
 // Hoeveel kaarten van een tier je nodig hebt voor bonuspunten.
 // Bijv. Tier 1: 3 kaarten = +5 punten, 6 kaarten = +10 punten.
 const BONUS_PER_TIER = {
-  1: [[3, 5], [6, 10]],
-  2: [[4, 10], [8, 15]],
+  1: [[3, 5], [5, 10], [6, 10]],   // set van 5 T1 = +10 (catch-up voor zwakkere klimmers, GDD)
+  2: [[4, 10], [5, 10], [8, 15]],  // set van 5 T2 = +10
   3: [[5, 15], [10, 20]],
   4: [[5, 20], [10, 25]],
 };
