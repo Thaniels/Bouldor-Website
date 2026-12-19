@@ -13,6 +13,8 @@ const fs = require("fs");
 const path = require("path");
 const D = eval(fs.readFileSync(path.join(__dirname, "..", "data.js"), "utf8") +
   "\n;({KAARTEN:KAARTEN, TIER_GRADES:TIER_GRADES});");
+const D2 = eval(fs.readFileSync(path.join(__dirname, "..", "data.js"), "utf8") +
+  "\n;({EDELEN:EDELEN});");
 const KAARTEN = D.KAARTEN;
 const GRADES = ["3", "4", "5A", "5B", "5C", "6A", "6B", "6C", "7A", "7B"];
 const rank = {};
@@ -86,3 +88,36 @@ for (let t = 1; t <= 5; t++) {
   const ks = KAARTEN.filter((k) => k.tier === t).sort((a, b) => b.punten - a.punten).slice(0, 3);
   ks.forEach((k) => console.log("T" + t + " " + k.id + " " + k.punten + "pt " + k.kleur + " | " + routesVan(k).join(",")));
 }
+
+// ---- edele-eisen check ----
+console.log("\n=== Edele-eisen (E1-E9): kleurverdeling & haalbaarheid ===");
+const EDELEN = D2.EDELEN;
+console.log("edele | eisen | #kaarten | #kleuren");
+EDELEN.forEach((e) => {
+  const tot = Object.values(e.eisen).reduce((a, b) => a + b, 0);
+  console.log(e.id + " | " + Object.entries(e.eisen).map(([c, n]) => n + "x " + c).join(" + ") + " | " + tot + " | " + Object.keys(e.eisen).length);
+});
+const vraag = {};
+KLEUREN.forEach((c) => (vraag[c] = { n: 0, som: 0 }));
+EDELEN.forEach((e) => Object.entries(e.eisen).forEach(([c, n]) => { vraag[c].n++; vraag[c].som += n; }));
+console.log("\nkleur | in #edelen | totaal kaarten gevraagd | beschikbaar (T1/T2/T3-5)");
+KLEUREN.forEach((c) => {
+  const ks = KAARTEN.filter((k) => k.kleur === c);
+  console.log(c.padEnd(7) + " | " + vraag[c].n + " | " + vraag[c].som + " | " +
+    ks.filter((k) => k.tier === 1).length + "/" + ks.filter((k) => k.tier === 2).length + "/" + ks.filter((k) => k.tier >= 3).length);
+});
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const res = {};
+EDELEN.forEach((e) => (res[e.id] = { g0: 0, g2: 0 }));
+for (let seed = 1; seed <= 2000; seed++) {
+  const rnd = mulberry32(seed);
+  const holds = {};
+  for (let i = 0; i < 8; i++) { const k = KAARTEN[Math.floor(rnd() * KAARTEN.length)]; holds[k.kleur] = (holds[k.kleur] || 0) + 1; }
+  EDELEN.forEach((e) => {
+    const gap = Object.keys(e.eisen).reduce((s, c) => s + Math.max(0, e.eisen[c] - (holds[c] || 0)), 0);
+    if (gap === 0) res[e.id].g0++;
+    if (gap <= 2) res[e.id].g2++;
+  });
+}
+console.log("\nedele | P(claim na 8 random kaarten) | P(binnen 2 kaarten) — 2000 random draws");
+EDELEN.forEach((e) => console.log(e.id + " | " + (100 * res[e.id].g0 / 2000).toFixed(1) + "% | " + (100 * res[e.id].g2 / 2000).toFixed(1) + "%"));
