@@ -61,42 +61,42 @@ const TIER_1_KAARTEN = [
 ];
 
 // ---------------- TIER 2 (routes 3 - 5B) ----------------
-// 27 kaarten. Let op: in de huidige testset (XLSX) is de
-// holdkleur van dit tier nog niet ingevuld en staan er
-// graad-waarden (3, 4, 5A, ...) als kleur. De site geeft
-// die kaarten een grijze hold-stip totdat je ze vervangt
-// door echte kleuren (Yellow, Pink, ...).
+// 27 kaarten. Holdkleuren volgen de 9-kleuren cyclus
+// (Yellow, Pink, Orange, Blue, Purple, Red, Green, White, Black),
+// net als T1/T3/T4/T5 — T2-04 = Blue (bevestigd via kaartbeeld).
+// LET OP: de Tier 2 tab in de XLSX heeft geen kleurkolom; bij
+// regenereren uit de XLSX deze cyclus opnieuw toepassen!
 // LET OP: in de sheet heeft Tier 2 GEEN kleurkolom (kolom 1 = grade).
 // De hold-kleur is overgenomen van de kaart-afbeeldingen:
 // de 9 kleuren roteren per kaart (zelfde cyclus als de andere tiers).
 const TIER_2_KAARTEN = [
-  ["Yellow", 1, 2, 1, 0, 10],
-  ["Pink", 1, 1, 2, 0, 10],
-  ["Orange", 0, 1, 2, 0, 10],
-  ["Blue", 0, 2, 2, 0, 10],
-  ["Purple", 2, 0, 1, 1, 10],
-  ["Red", 0, 2, 1, 1, 10],
-  ["Green", 1, 0, 0, 2, 10],
-  ["White", 2, 1, 1, 1, 10],
-  ["Black", 1, 2, 1, 1, 10],
-  ["Yellow", 0, 1, 1, 2, 20],
-  ["Pink", 1, 2, 3, 0, 20],
-  ["Orange", 0, 1, 3, 1, 20],
-  ["Blue", 0, 2, 2, 1, 20],
-  ["Purple", 0, 0, 2, 2, 20],
-  ["Red", 0, 0, 3, 2, 20],
-  ["Green", 0, 0, 0, 4, 20],
-  ["White", 3, 0, 0, 2, 20],
-  ["Black", 0, 1, 1, 3, 20],
-  ["Yellow", 2, 0, 1, 2, 20],
-  ["Pink", 0, 0, 0, 3, 20],
-  ["Orange", 1, 1, 1, 2, 10],
-  ["Blue", 1, 0, 0, 3, 20],
-  ["Purple", 0, 3, 1, 0, 10],
-  ["Red", 2, 1, 1, 1, 10],
-  ["Green", 0, 0, 0, 2, 10],
-  ["White", 3, 3, 0, 0, 10],
-  ["Black", 4, 0, 1, 0, 10]
+    ["Yellow", 1, 2, 1, 0, 10],
+    ["Pink", 1, 1, 2, 0, 10],
+    ["Orange", 0, 1, 2, 0, 10],
+    ["Blue", 0, 2, 2, 0, 10],
+    ["Purple", 2, 0, 1, 1, 10],
+    ["Red", 0, 2, 1, 1, 10],
+    ["Green", 1, 0, 0, 2, 10],
+    ["White", 2, 1, 1, 1, 10],
+    ["Black", 1, 2, 1, 1, 10],
+    ["Yellow", 0, 1, 1, 2, 20],
+    ["Pink", 1, 2, 3, 0, 20],
+    ["Orange", 0, 1, 3, 1, 20],
+    ["Blue", 0, 2, 2, 1, 20],
+    ["Purple", 0, 0, 2, 2, 20],
+    ["Red", 0, 0, 3, 2, 20],
+    ["Green", 0, 0, 0, 4, 20],
+    ["White", 3, 0, 0, 2, 20],
+    ["Black", 0, 1, 1, 3, 20],
+    ["Yellow", 2, 0, 1, 2, 20],
+    ["Pink", 0, 0, 0, 3, 20],
+    ["Orange", 1, 1, 1, 2, 10],
+    ["Blue", 1, 0, 0, 3, 20],
+    ["Purple", 0, 3, 1, 0, 10],
+    ["Red", 2, 1, 1, 1, 10],
+    ["Green", 0, 0, 0, 2, 10],
+    ["White", 3, 3, 0, 0, 10],
+    ["Black", 4, 0, 1, 0, 10]
 ];
 
 // ---------------- TIER 3 (routes 5A - 6A) ----------------
