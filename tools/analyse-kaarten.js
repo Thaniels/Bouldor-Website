@@ -121,3 +121,17 @@ for (let seed = 1; seed <= 2000; seed++) {
 }
 console.log("\nedele | P(claim na 8 random kaarten) | P(binnen 2 kaarten) — 2000 random draws");
 EDELEN.forEach((e) => console.log(e.id + " | " + (100 * res[e.id].g0 / 2000).toFixed(1) + "% | " + (100 * res[e.id].g2 / 2000).toFixed(1) + "%"));
+
+// ---- check: is de holdkleur-verdeling binnen de HOOG-punten groep per tier gelijk? ----
+console.log("\n=== Holdkleuren binnen de HOOGste punten per tier (gelijke verdeling?) ===");
+for (let t = 1; t <= 5; t++) {
+  const ks = KAARTEN.filter((k) => k.tier === t);
+  const maxPt = Math.max(...ks.map((k) => k.punten));
+  const hoog = ks.filter((k) => k.punten === maxPt);
+  const tel = {}; KLEUREN.forEach((c) => (tel[c] = 0));
+  hoog.forEach((k) => tel[k.kleur]++);
+  const e = hoog.length / 9;
+  const chi2 = KLEUREN.reduce((s, c) => s + (tel[c] - e) ** 2 / e, 0);
+  console.log("T" + t + " " + maxPt + "pt x" + hoog.length + ": " + KLEUREN.map((c) => c.slice(0, 3) + ":" + tel[c]).join(" ") +
+    "  | chi2=" + chi2.toFixed(2) + (chi2 > 15.5 ? " SIGNIFICANT" : " (niet significant = even verdeeld)"));
+}
